@@ -1,0 +1,85 @@
+﻿<UserControl x:Class="QzUI.LoginDialog.LoginUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:angi="clr-namespace:QzUI"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:QzUI"
+             xmlns:QzUI_LoginDialog="clr-namespace:QzUI.LoginDialog"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:properties="clr-namespace:QzUI.Properties"
+             Height="auto"
+             MinWidth="250"
+             MaxWidth="250"
+             d:DataContext="{d:DesignInstance {x:Type QzUI_LoginDialog:DesignTime_LoginWindowViewModel}, IsDesignTimeCreatable=True}"
+             mc:Ignorable="d">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!--  Reference your resource dictionaries here  -->
+                <ResourceDictionary Source="pack://application:,,,/QzUI;component/Themes/QzUIFonts.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/QzUI;component/Themes/QzUIColorsAndBrushes.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <!--  Local resources  -->
+            <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid Background="{StaticResource QzUI.SolidColorBrush.White}">
+        <StackPanel Orientation="Vertical">
+            <TextBlock IsEnabled="{Binding SelectedServer.IsLoginRequired}"
+                       Style="{StaticResource TextBlockTextStyle}"
+                       Text="{x:Static properties:Resources.Login_Username}" />
+            <TextBox x:Name="UsernameTextBox"
+                     IsEnabled="{Binding SelectedServer.IsLoginRequired}"
+                     Style="{StaticResource QzUI.TextBoxStyle}"
+                     Text="{Binding EnteredUserName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock IsEnabled="{Binding SelectedServer.IsLoginRequired}"
+                       Style="{StaticResource TextBlockTextStyle}"
+                       Text="{x:Static properties:Resources.Login_Password}" />
+            <PasswordBox x:Name="PasswordBox"
+                         angi:PasswordBox.ShowRevealButton="True"
+                         IsEnabled="{Binding SelectedServer.IsLoginRequired}"
+                         PasswordChanged="PasswordBox_PasswordChanged"
+                         Style="{StaticResource QzUI.PasswordBoxStyle}" />
+            <TextBlock Style="{StaticResource TextBlockTextStyle}"
+                       Text="{x:Static properties:Resources.Login_Domain}"
+                       Visibility="{Binding SelectedServer.IsDomainRequired, Converter={StaticResource BoolToVisibilityConverter}}" />
+            <ComboBox x:Name="DomainComboBox"
+                      ItemsSource="{Binding SelectedServer.AvailableDomains}"
+                      SelectedValue="{Binding SelectedServer.SelectedDomainID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                      Style="{StaticResource QzUI.ComboBoxStyle}"
+                      Visibility="{Binding SelectedServer.IsDomainRequired, Converter={StaticResource BoolToVisibilityConverter}}" />
+            <TextBlock Style="{StaticResource TextBlockTextStyle}"
+                       Text="{x:Static properties:Resources.Login_Connect}" />
+            <ComboBox x:Name="ServerComboBox"
+                      DisplayMemberPath="Name"
+                      ItemsSource="{Binding AvailableServers}"
+                      SelectedItem="{Binding SelectedServer, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                      Style="{StaticResource QzUI.ComboBoxStyle}" />
+            <TextBlock Margin="0,10,0,0"
+                       Foreground="{StaticResource QzUI.SolidColorBrush.Red}"
+                       Text="{Binding ErrorMessage, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                       TextWrapping="Wrap"
+                       Visibility="{Binding DisplayErrorMessage, Converter={StaticResource BoolToVisibilityConverter}}" />
+            <Grid Margin="0,10,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button x:Name="LoginButton"
+                        Grid.Column="0"
+                        Margin="0,0,5,0"
+                        HorizontalAlignment="Stretch"
+                        Command="{Binding LoginCommand}"
+                        Content="{x:Static properties:Resources.Login_Login}"
+                        IsDefault="True"
+                        Style="{StaticResource QzUI.DefaultButtonStyle}" />
+                <Button Grid.Column="1"
+                        Margin="5,0,0,0"
+                        HorizontalAlignment="Stretch"
+                        Command="{Binding CancelCommand}"
+                        Content="{x:Static properties:Resources.Common_Cancel}"
+                        Style="{StaticResource QzUI.DefaultButtonStyle}" />
+            </Grid>
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,316 @@
+<UserControl x:Class="QuickZeit.User.Views.MonthlyOverviewView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:qz="clr-namespace:QzUI;assembly=QzUI"
+             xmlns:icons="clr-namespace:QzUI.Common;assembly=QzUI">
+
+    <UserControl.Resources>
+        <Style x:Key="actionButton" TargetType="Button">
+            <Setter Property="Background" Value="#2E3192"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Width" Value="150"/>
+            <Setter Property="Padding" Value="5,2"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="20">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#B0B9C6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- DatePicker Style -->
+        <Style x:Key="modernDatePicker" TargetType="DatePicker">
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Background" Value="#F8F9FE"/>
+            <Setter Property="BorderBrush" Value="#E1E1E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="SelectedDateFormat" Value="Short"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DatePicker">
+                        <Grid>
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="10">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <DatePickerTextBox x:Name="PART_TextBox"
+                                                      BorderThickness="0"
+                                                      Background="Transparent"
+                                                      FontSize="{TemplateBinding FontSize}"
+                                                      Padding="10,0"
+                                                      VerticalContentAlignment="Center"
+                                                      Text="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, StringFormat='dd.MM.yyyy'}"/>
+                                    <Button x:Name="PART_Button"
+                                            Grid.Column="1"
+                                            Width="35"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Margin="0,0,5,0">
+                                        <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_Calendar}"
+                                                          Width="18" Height="18" Foreground="#2E3192"/>
+                                    </Button>
+                                </Grid>
+                            </Border>
+                            <Popup x:Name="PART_Popup"
+                                   StaysOpen="False"
+                                   AllowsTransparency="True"
+                                   PopupAnimation="Slide"
+                                   PlacementTarget="{Binding ElementName=PART_Button}">
+                                <Border Background="White"
+                                        BorderBrush="#E1E1E1"
+                                        BorderThickness="1"
+                                        CornerRadius="10">
+                                    <Calendar x:Name="PART_Calendar" 
+                                              SelectedDate="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}}"
+                                              DisplayDate="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}}"/>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Monat/Jahr Auswahl -->
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Border Background="#FFFFFF" CornerRadius="10" Padding="10" Margin="0,0,0,10" 
+            BorderBrush="#E1E1E1" BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <!-- Flexible space for left content -->
+                        <ColumnDefinition Width="Auto"/>
+                        <!-- Aktualisieren button -->
+                        <ColumnDefinition Width="Auto"/>
+                        <!-- Export button -->
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left side content -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" 
+                       VerticalAlignment="Center" Margin="5,0">
+                        <TextBlock Text="Von:" FontSize="14" FontWeight="Bold" 
+                          Foreground="#4A4A4A" VerticalAlignment="Center" 
+                          Margin="0,0,5,0"/>
+                        <DatePicker Style="{StaticResource modernDatePicker}" 
+                           SelectedDate="{Binding SelectedStartDate, Mode=TwoWay, 
+                           UpdateSourceTrigger=Explicit}" Width="180"/>
+                        <TextBlock Text="Bis:" FontSize="14" FontWeight="Bold" 
+                          Foreground="#4A4A4A" VerticalAlignment="Center" 
+                          Margin="10,0,5,0"/>
+                        <DatePicker Style="{StaticResource modernDatePicker}" 
+                           SelectedDate="{Binding SelectedEndDate, Mode=TwoWay, 
+                           UpdateSourceTrigger=Explicit}" Width="180"/>
+                        <Button Style="{StaticResource actionButton}" 
+                        Command="{Binding ApplyDateFilterCommand}"
+                        CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=StackPanel}, 
+                            Path=Children}" 
+                        Content="Filtern" 
+                        Margin="10,0,0,0"/>
+                    </StackPanel>
+
+                    <!-- Aktualisieren Button -->
+                    <Button Grid.Column="1" Style="{StaticResource actionButton}" 
+                    Command="{Binding RefreshCommand}" Background="#4CAF50" 
+                    Margin="20,0,10,0">
+                        <StackPanel Orientation="Horizontal">
+                            <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_Refresh}" Width="15" Height="15" Margin="0,2.5,5,0"/>
+                            <TextBlock Text="Aktualisieren"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Export Button -->
+                    <Button Grid.Column="2" Style="{StaticResource actionButton}" 
+                    Command="{Binding ExportCommand}" Background="#2196F3" 
+                    Margin="0,0,5,0">
+                        <StackPanel Orientation="Horizontal">
+                            <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_Document}" Width="15" Height="15" Margin="5,2.5,5,0"/>
+                            <TextBlock Text="Datei exportieren"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Statistiken -->
+        <Grid Grid.Row="1" Margin="0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Background="#EFF2F7" CornerRadius="15" Margin="5" Padding="20">
+                <StackPanel>
+                    <TextBlock Text="Gesamtarbeitszeit" FontSize="16" Foreground="#B0B9C6"/>
+                    <TextBlock Text="{Binding TotalWorkingHours}" FontSize="26" FontWeight="SemiBold" Margin="0 5"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Background="#EFF2F7" CornerRadius="15" Margin="5" Padding="20">
+                <StackPanel>
+                    <TextBlock Text="Arbeitstage" FontSize="16" Foreground="#B0B9C6"/>
+                    <TextBlock Text="{Binding WorkingDays}" FontSize="26" FontWeight="SemiBold" Margin="0 5"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" Background="#EFF2F7" CornerRadius="15" Margin="5" Padding="20">
+                <StackPanel>
+                    <TextBlock Text="Überstunden" FontSize="16" Foreground="#B0B9C6"/>
+                    <TextBlock Text="{Binding OvertimeHours, StringFormat={}{0:F1}}" 
+                  FontSize="26" 
+                  FontWeight="SemiBold" 
+                  Margin="0 5" 
+                  Foreground="{Binding OvertimeColor}"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- DataGrid -->
+        <DataGrid Grid.Row="3" Margin="0 20 0 0" AutoGenerateColumns="False"
+          ItemsSource="{Binding TimeEntries}" Background="White" BorderThickness="0"
+          IsReadOnly="True" CanUserSortColumns="True" CanUserResizeColumns="True"
+          GridLinesVisibility="None" HeadersVisibility="Column"
+          AlternatingRowBackground="#F5F5F5"
+          FontSize="16">
+
+
+            <!-- Zentrierte Zeilen -->
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Setter Property="VerticalAlignment" Value="Center"/>
+                    <Setter Property="Height" Value="50"/>
+                    <!-- Optional: Macht die Zeilen größer -->
+                </Style>
+            </DataGrid.RowStyle>
+
+            <!-- Stil für die Zellinhalte -->
+            <DataGrid.CellStyle>
+                <Style TargetType="DataGridCell">
+                    <Setter Property="VerticalAlignment" Value="Center"/>
+                    <Setter Property="TextBlock.TextAlignment" Value="Center"/>
+                </Style>
+            </DataGrid.CellStyle>
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Datum" 
+                          Binding="{Binding Date, StringFormat=d}"
+                          Width="*" MinWidth="100">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="TextAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="Von" 
+                          Binding="{Binding StartTime, StringFormat=hh\\:mm}"
+                          Width="Auto" MinWidth="80">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="TextAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="Bis" 
+                          Binding="{Binding EndTime, StringFormat=hh\\:mm}"
+                          Width="Auto" MinWidth="80">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="TextAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="Pause" 
+                          Binding="{Binding BreakDuration}"
+                          Width="Auto" MinWidth="80">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="TextAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="Arbeitszeit" 
+                          Binding="{Binding WorkingHours}"
+                          Width="*" MinWidth="100">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="TextAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="Status" 
+                          Binding="{Binding Status}"
+                          Width="*" MinWidth="120">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="TextAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="Projekt" 
+                          Binding="{Binding Project.Name}"
+                          Width="*" MinWidth="120">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="TextAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <!-- Löschen-Button bleibt erhalten -->
+                <DataGridTemplateColumn Header="Aktionen" Width="Auto">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Style="{StaticResource actionButton}" Width="80" Height="30" Background="#FF5252"
+                            Command="{Binding DataContext.DeleteEntryCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                            CommandParameter="{Binding Id}">
+                                <StackPanel Orientation="Horizontal">
+                                    <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_Delete}" Width="12" Height="12" Margin="0,3.5,5,0"/>
+                                    <TextBlock Text="Löschen" FontSize="14"/>
+                                </StackPanel>
+                            </Button>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

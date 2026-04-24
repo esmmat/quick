@@ -1,0 +1,274 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:QzUI="clr-namespace:QzUI">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/QzUI;component/Themes/QzUIColorsAndBrushes.xaml" />
+        <ResourceDictionary Source="/QzUI;component/Themes/QzUIFonts.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    <QzUI:ColorToSolidColorBrushValueConverter x:Key="ColorToSolidColorBrushValueConverter" />
+    <QzUI:StringNullOrEmptyToVisibilityConverter x:Key="StringNullOrEmptyToVisibilityConverter" />
+    <QzUI:StringNotNullOrEmptyToVisibilityConverter x:Key="StringNotNullOrEmptyToVisibilityConverter" />
+
+    <!--  Default Workflow Navigator Style  -->
+    <Style TargetType="{x:Type QzUI:WorkflowNavigator}">
+        <Setter Property="Background"
+                Value="Transparent" />
+        <Setter Property="HorizontalAlignment"
+                Value="Stretch" />
+        <Setter Property="ItemTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <Grid x:Name="mainGrid"
+                          Height="40"
+                          Margin="0,0,1,0">
+                        <!--  Left Arrow Segment  -->
+                        <Path x:Name="leftArrowSegment"
+                              Margin="-7,0,0,0"
+                              HorizontalAlignment="Left"
+                              Data="M15,40 L0,40 L14,20 L0,0 L15,0"
+                              Fill="{StaticResource QzUI.SolidColorBrush.PaleGrey}" />
+
+                        <!--  Center Rectangle Segment  -->
+                        <Rectangle x:Name="centerArrowSegment"
+                                   Height="40"
+                                   Margin="7,0"
+                                   HorizontalAlignment="Stretch"
+                                   Fill="{StaticResource QzUI.SolidColorBrush.PaleGrey}" />
+
+                        <!--  Right Arrow Segment  -->
+                        <Path x:Name="rightArrowSegment"
+                              Margin="0,0,-7,0"
+                              HorizontalAlignment="Right"
+                              Data="M-1,0 L0,0 L14,20 L0,40 L-1,40"
+                              Fill="{StaticResource QzUI.SolidColorBrush.PaleGrey}" />
+
+                        <!--  Content Grid  -->
+                        <Grid x:Name="innerGrid"
+                              Margin="20,0,15,0"
+                              HorizontalAlignment="Stretch"
+                              VerticalAlignment="Center">
+
+                            <!--  Single Caption Display (when no SecondCaption)  -->
+                            <TextBlock x:Name="singleCaptionText"
+                                       Margin="0,2,0,0"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       FontFamily="{DynamicResource QzUI.LocalizedFont}"
+                                       FontSize="14"
+                                       Foreground="{StaticResource QzUI.SolidColorBrush.MediumGrey}"
+                                       Text="{Binding Caption}"
+                                       TextTrimming="CharacterEllipsis"
+                                       Visibility="{Binding SecondCaption, Converter={StaticResource StringNullOrEmptyToVisibilityConverter}, ConverterParameter=invert}" />
+
+                            <!--  Dual Caption Display (when SecondCaption exists)  -->
+                            <Grid x:Name="dualCaptionGrid"
+                                  Margin="0,0,0,0"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  Visibility="{Binding SecondCaption, Converter={StaticResource StringNotNullOrEmptyToVisibilityConverter}}">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock x:Name="primaryCaptionText"
+                                           Grid.Row="0"
+                                           HorizontalAlignment="Center"
+                                           FontFamily="{DynamicResource QzUI.LocalizedFont}"
+                                           FontSize="13"
+                                           Foreground="{StaticResource QzUI.SolidColorBrush.MediumGrey}"
+                                           Text="{Binding Caption}"
+                                           TextTrimming="CharacterEllipsis" />
+
+                                <TextBlock x:Name="secondaryCaptionText"
+                                           Grid.Row="1"
+                                           HorizontalAlignment="Center"
+                                           FontFamily="{DynamicResource QzUI.LocalizedFont}"
+                                           FontSize="11"
+                                           FontWeight="Normal"
+                                           Foreground="{StaticResource QzUI.SolidColorBrush.MediumGrey}"
+                                           Text="{Binding SecondCaption}"
+                                           TextTrimming="CharacterEllipsis" />
+                            </Grid>
+                        </Grid>
+                    </Grid>
+
+                    <DataTemplate.Triggers>
+                        <!--  Current/Active State  -->
+                        <DataTrigger Binding="{Binding Status}"
+                                     Value="Current">
+                            <Setter TargetName="centerArrowSegment"
+                                    Property="Fill"
+                                    Value="{StaticResource QzUI.SolidColorBrush.QzUIBlue}" />
+                            <Setter TargetName="leftArrowSegment"
+                                    Property="Fill"
+                                    Value="{StaticResource QzUI.SolidColorBrush.QzUIBlue}" />
+                            <Setter TargetName="rightArrowSegment"
+                                    Property="Fill"
+                                    Value="{StaticResource QzUI.SolidColorBrush.QzUIBlue}" />
+                            <Setter TargetName="singleCaptionText"
+                                    Property="Foreground"
+                                    Value="{StaticResource QzUI.SolidColorBrush.White}" />
+                            <Setter TargetName="primaryCaptionText"
+                                    Property="Foreground"
+                                    Value="{StaticResource QzUI.SolidColorBrush.White}" />
+                            <Setter TargetName="secondaryCaptionText"
+                                    Property="Foreground"
+                                    Value="{StaticResource QzUI.SolidColorBrush.White}" />
+                        </DataTrigger>
+
+                        <!--  Completed State  -->
+                        <DataTrigger Binding="{Binding Status}"
+                                     Value="Completed">
+                            <Setter TargetName="centerArrowSegment"
+                                    Property="Fill"
+                                    Value="{StaticResource QzUI.SolidColorBrush.DarkNavy}" />
+                            <Setter TargetName="leftArrowSegment"
+                                    Property="Fill"
+                                    Value="{StaticResource QzUI.SolidColorBrush.DarkNavy}" />
+                            <Setter TargetName="rightArrowSegment"
+                                    Property="Fill"
+                                    Value="{StaticResource QzUI.SolidColorBrush.DarkNavy}" />
+                            <Setter TargetName="singleCaptionText"
+                                    Property="Foreground"
+                                    Value="{StaticResource QzUI.SolidColorBrush.White}" />
+                            <Setter TargetName="primaryCaptionText"
+                                    Property="Foreground"
+                                    Value="{StaticResource QzUI.SolidColorBrush.White}" />
+                            <Setter TargetName="secondaryCaptionText"
+                                    Property="Foreground"
+                                    Value="{StaticResource QzUI.SolidColorBrush.White}" />
+                        </DataTrigger>
+
+                        <!--  First Step (no left arrow notch)  -->
+                        <DataTrigger Binding="{Binding IsFirst}"
+                                     Value="True">
+                            <Setter TargetName="centerArrowSegment"
+                                    Property="Margin"
+                                    Value="-7,0,7,0" />
+                            <Setter TargetName="innerGrid"
+                                    Property="Margin"
+                                    Value="8,0,15,0" />
+                            <Setter TargetName="leftArrowSegment"
+                                    Property="Visibility"
+                                    Value="Collapsed" />
+                        </DataTrigger>
+
+                        <!--  Last Step (no right arrow point)  -->
+                        <DataTrigger Binding="{Binding IsLast}"
+                                     Value="True">
+                            <Setter TargetName="centerArrowSegment"
+                                    Property="Margin"
+                                    Value="7,0,-7,0" />
+                            <Setter TargetName="innerGrid"
+                                    Property="Margin"
+                                    Value="20,0,10,0" />
+                            <Setter TargetName="mainGrid"
+                                    Property="Margin"
+                                    Value="0" />
+                            <Setter TargetName="rightArrowSegment"
+                                    Property="Visibility"
+                                    Value="Collapsed" />
+                        </DataTrigger>
+
+                        <!--  Single Step (first and last)  -->
+                        <DataTrigger Binding="{Binding IsFirstAndLast}"
+                                     Value="True">
+                            <Setter TargetName="centerArrowSegment"
+                                    Property="Margin"
+                                    Value="-7,0,-7,0" />
+                            <Setter TargetName="innerGrid"
+                                    Property="Margin"
+                                    Value="8,0,15,0" />
+                            <Setter TargetName="leftArrowSegment"
+                                    Property="Visibility"
+                                    Value="Collapsed" />
+                            <Setter TargetName="rightArrowSegment"
+                                    Property="Visibility"
+                                    Value="Collapsed" />
+                        </DataTrigger>
+
+                    </DataTemplate.Triggers>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <QzUI:StretchedWrapPanel x:Name="PART_Panel"
+                                                              SingleLine="False"
+                                                              StretchProportionally="False" />
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="MinHeight"
+                Value="40" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type QzUI:WorkflowNavigator}">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}">
+                        <ItemsPresenter x:Name="PART_ItemsPresenter" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  Workflow Phase Button Style  -->
+    <Style x:Key="WorkflowPhaseButtonStyle"
+           TargetType="{x:Type Button}">
+        <Setter Property="HorizontalAlignment"
+                Value="Stretch" />
+        <Setter Property="IsEnabled"
+                Value="{Binding IsEnabled}" />
+        <Setter Property="Margin"
+                Value="0,1,0,0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid>
+                        <Polygon x:Name="arrow"
+                                 HorizontalAlignment="Stretch"
+                                 VerticalAlignment="Stretch"
+                                 Fill="{StaticResource QzUI.SolidColorBrush.PaleGrey}"
+                                 Points="0,0 80,0 100,20 80,40 0,40 20,20" />
+                        <TextBlock HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   FontSize="14"
+                                   Foreground="{StaticResource QzUI.SolidColorBrush.MediumGrey}"
+                                   Text="{Binding Caption}" />
+                    </Grid>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver"
+                                 Value="True">
+                            <Setter TargetName="arrow"
+                                    Property="Fill"
+                                    Value="{StaticResource QzUI.SolidColorBrush.MediumGrey}" />
+                        </Trigger>
+                        <DataTrigger Binding="{Binding Status}"
+                                     Value="Current">
+                            <Setter TargetName="arrow"
+                                    Property="Fill"
+                                    Value="{StaticResource QzUI.SolidColorBrush.QzUIBlue}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Status}"
+                                     Value="Completed">
+                            <Setter TargetName="arrow"
+                                    Property="Fill"
+                                    Value="{StaticResource QzUI.SolidColorBrush.DarkNavy}" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="ToolTip"
+                Value="{Binding Tooltip}" />
+    </Style>
+
+</ResourceDictionary>

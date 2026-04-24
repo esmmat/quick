@@ -1,0 +1,255 @@
+﻿<UserControl x:Class="QzUI.ProjectSelector"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:QzUI="clr-namespace:QzUI"
+             xmlns:QzUI_Common="clr-namespace:QzUI.Common"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             d:Background="White"
+             d:DataContext="{d:DesignInstance Type=QzUI:DesignTime_ProjectSelectorViewModel, IsDesignTimeCreatable=True}"
+             d:DesignHeight="400"
+             d:DesignWidth="300"
+             mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/QzUI;component/Themes/QzUIColorsAndBrushes.xaml" />
+                <ResourceDictionary Source="/QzUI;component/Themes/QzUIFonts.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!--  Left Margin Converter for Tree Indentation  -->
+            <QzUI:LeftMarginMultiplierConverter x:Key="LeftMarginConverter"
+                                                                 Length="20" />
+
+            <!--  Toggle Button Style for Tree Expander  -->
+            <Style x:Key="ProjectTreeExpanderToggleButtonStyle"
+                   TargetType="{x:Type ToggleButton}">
+                <Setter Property="Focusable" Value="False" />
+                <Setter Property="Height" Value="16" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                            <Border Width="16"
+                                    Height="16"
+                                    Background="Transparent">
+                                <Path x:Name="ExpandPath"
+                                      Width="8"
+                                      Height="8"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"
+                                      Data="M 0,0 L 6,5 L 0,10 Z"
+                                      Fill="{StaticResource QzUI.SolidColorBrush.Black}"
+                                      Stretch="Uniform">
+                                    <Path.RenderTransform>
+                                        <RotateTransform Angle="0" CenterX="4" CenterY="4" />
+                                    </Path.RenderTransform>
+                                </Path>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="ExpandPath" Property="RenderTransform">
+                                        <Setter.Value>
+                                            <RotateTransform Angle="90" CenterX="4" CenterY="4" />
+                                        </Setter.Value>
+                                    </Setter>
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="ExpandPath" Property="Fill" Value="{StaticResource QzUI.SolidColorBrush.QzUIBlue}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Width" Value="16" />
+            </Style>
+
+            <!--  TreeViewItem Selection Style  -->
+            <Style x:Key="ProjectItemSelectionStyle"
+                   TargetType="{x:Type Grid}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsSelected, FallbackValue=False}"
+                                 Value="True">
+                        <Setter Property="Background" Value="{StaticResource QzUI.SolidColorBrush.LightBlue}" />
+                    </DataTrigger>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="{StaticResource QzUI.SolidColorBrush.QzUISoftBlue}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!--  TreeViewItem Template  -->
+            <Style x:Key="ProjectTreeItemStyle"
+                   TargetType="{x:Type TreeViewItem}">
+                <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+                <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type TreeViewItem}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <Border x:Name="ItemBorder"
+                                        Grid.Row="0"
+                                        Padding="2"
+                                        Background="Transparent"
+                                        BorderThickness="0">
+                                    <Grid Style="{StaticResource ProjectItemSelectionStyle}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel Grid.Column="0"
+                                                    Orientation="Horizontal">
+                                            <Border Width="{Binding TreeLevel, Converter={StaticResource LeftMarginConverter}}" />
+                                            <ToggleButton x:Name="Expander"
+                                                          Margin="2,0"
+                                                          IsChecked="{Binding Path=IsExpanded, RelativeSource={RelativeSource TemplatedParent}}"
+                                                          Style="{StaticResource ProjectTreeExpanderToggleButtonStyle}" />
+                                        </StackPanel>
+
+                                        <!--  Content  -->
+                                        <ContentPresenter x:Name="PART_Header"
+                                                          Grid.Column="1"
+                                                          HorizontalAlignment="Stretch"
+                                                          VerticalAlignment="Center"
+                                                          ContentSource="Header" />
+                                    </Grid>
+                                </Border>
+
+                                <!--  Children  -->
+                                <ItemsPresenter x:Name="ItemsHost"
+                                                Grid.Row="1"
+                                                Visibility="Collapsed" />
+                            </Grid>
+
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsExpanded" Value="True">
+                                    <Setter TargetName="ItemsHost" Property="Visibility" Value="Visible" />
+                                </Trigger>
+                                <Trigger Property="HasItems" Value="False">
+                                    <Setter TargetName="Expander" Property="Visibility" Value="Hidden" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!--  Data Template for Project Items  -->
+            <HierarchicalDataTemplate DataType="{x:Type QzUI:ProjectItem}"
+                                      ItemsSource="{Binding Subprojects}">
+                <Grid x:Name="ProjectItemRoot"
+                      Background="Transparent">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0"
+                                Margin="2"
+                                Orientation="Horizontal">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="ToolTip">
+                                    <Setter.Value>
+                                        <TextBlock Text="{Binding ToolTip}" />
+                                    </Setter.Value>
+                                </Setter>
+
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ToolTip}"
+                                                 Value="{x:Null}">
+                                        <Setter Property="ToolTip" Value="{x:Null}" />
+                                        <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding ToolTip}"
+                                                 Value="">
+                                        <Setter Property="ToolTip" Value="{x:Null}" />
+                                        <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+
+                        <QzUI:IconPresenter Width="16"
+                                                                 Height="16"
+                                                                 Margin="0,0,5,0"
+                                                                 Foreground="{Binding IconColor, TargetNullValue={StaticResource QzUI.SolidColorBrush.QzUIDark}, FallbackValue={StaticResource QzUI.SolidColorBrush.QzUIDark}}"
+                                                                 Glyph="{Binding IconGlyph}"
+                                                                 IconType="{Binding IconType}"
+                                                                 Source="{Binding IconSource}"
+                                                                 VectorData="{Binding IconVectorData}">
+                        </QzUI:IconPresenter>
+                        <TextBlock VerticalAlignment="Center"
+                                   Foreground="{StaticResource QzUI.SolidColorBrush.Black}"
+                                   Text="{Binding DisplayName}" />
+                    </StackPanel>
+
+                    <!--  Refresh Button - visible on mouse hover only  -->
+                    <Button Grid.Column="1"
+                            Width="20"
+                            Height="20"
+                            Command="{Binding RefreshCommand}"
+                            Focusable="False"
+                            ToolTip="Refresh">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Background" Value="Transparent" />
+                                <Setter Property="BorderThickness" Value="0" />
+                                <Setter Property="Padding" Value="2" />
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}"
+                                                    BorderThickness="0"
+                                                    CornerRadius="2">
+                                                <ContentPresenter HorizontalAlignment="Center"
+                                                                  VerticalAlignment="Center" />
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter Property="Background" Value="{StaticResource QzUI.SolidColorBrush.QzUISoftBlue}" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsMouseOver, ElementName=ProjectItemRoot}"
+                                                 Value="True">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding RefreshCommand}"
+                                                 Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                        <QzUI:IconPresenter Width="14"
+                                                                 Height="14"
+                                                                 Foreground="{StaticResource QzUI.SolidColorBrush.QzUIDark}"
+                                                                 Glyph="{x:Static QzUI_Common:FluentIcons.Glyph_Refresh}"
+                                                                 IconType="Glyph" />
+                    </Button>
+                </Grid>
+            </HierarchicalDataTemplate>
+
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <TreeView x:Name="ProjectTreeView"
+              Background="{Binding Background, RelativeSource={RelativeSource AncestorType=UserControl}}"
+              BorderThickness="0"
+              ItemContainerStyle="{StaticResource ProjectTreeItemStyle}"
+              ItemsSource="{Binding Projects}"
+              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+              ScrollViewer.VerticalScrollBarVisibility="Auto"
+              VirtualizingPanel.IsVirtualizing="True"
+              VirtualizingPanel.VirtualizationMode="Recycling" />
+</UserControl>

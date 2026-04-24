@@ -1,0 +1,463 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="BusyIndicator_Cancel" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="BusyIndicator_Completed" xml:space="preserve">
+    <value>{0:F0}%
+Abgeschlossen</value>
+  </data>
+  <data name="BusyIndicator_Interrupted" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="BusyIndicator_Wait" xml:space="preserve">
+    <value>Bitte warten ...</value>
+  </data>
+  <data name="ComboBox_EnterValue" xml:space="preserve">
+    <value>Wert eingeben</value>
+    <comment>Editable ComboBox placeholder text</comment>
+  </data>
+  <data name="ComboBox_Select" xml:space="preserve">
+    <value>--Auswählen--</value>
+    <comment>ComboBox default selection text</comment>
+  </data>
+  <data name="ComboBox_SelectValue" xml:space="preserve">
+    <value>Wert auswählen</value>
+    <comment>ComboBox placeholder text</comment>
+  </data>
+  <data name="ComboBox_ValidationError" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="ComboBox_ValueRequired" xml:space="preserve">
+    <value>Feld darf nicht leer sein</value>
+  </data>
+  <data name="Common_Add" xml:space="preserve">
+    <value>Hinzufügen</value>
+    <comment>Add button text</comment>
+  </data>
+  <data name="Common_Apply" xml:space="preserve">
+    <value>Übernehmen</value>
+    <comment>Apply button text</comment>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+    <comment>Cancel button text</comment>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Schließen</value>
+    <comment>Close button text</comment>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Löschen</value>
+    <comment>Delete button text</comment>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Bearbeiten</value>
+    <comment>Edit button text</comment>
+  </data>
+  <data name="Common_Error" xml:space="preserve">
+    <value>Fehler</value>
+    <comment>Error message title</comment>
+  </data>
+  <data name="Common_Information" xml:space="preserve">
+    <value>Information</value>
+    <comment>Information message title</comment>
+  </data>
+  <data name="Common_Loading" xml:space="preserve">
+    <value>Laden...</value>
+    <comment>Loading status message</comment>
+  </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>Nein</value>
+    <comment>No button text</comment>
+  </data>
+  <data name="Common_OK" xml:space="preserve">
+    <value>OK</value>
+    <comment>OK button text</comment>
+  </data>
+  <data name="Common_PleaseWait" xml:space="preserve">
+    <value>Bitte warten...</value>
+    <comment>Please wait status message</comment>
+  </data>
+  <data name="Common_Remove" xml:space="preserve">
+    <value>Entfernen</value>
+    <comment>Remove button text</comment>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Speichern</value>
+    <comment>Save button text</comment>
+  </data>
+  <data name="Common_Warning" xml:space="preserve">
+    <value>Warnung</value>
+    <comment>Warning message title</comment>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Ja</value>
+    <comment>Yes button text</comment>
+  </data>
+  <data name="DataGrid_Command_Delete" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="DataGrid_Command_DeleteRows" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="DataGrid_Command_PasteRows" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="DataGrid_ConfirmDelete" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="DataGrid_ConfirmDeleteRows" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="DataGrid_DataStructureError" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="DataGrid_DeleteSuccesful" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="DataGrid_Delete_NoRowsSelected" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="DataGrid_Delete_Success" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="DataGrid_ErrorCollectionAccess" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="DataGrid_ErrorPastingData" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="DataGrid_NoBoundDataSource" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="DataGrid_NotIList" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="DataGrid_PasteError" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="DataGrid_PasteError_EmptyDataGrid" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="DataGrid_SelectAll" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="DataGrid_SelectedAllRows" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="DatePicker_InvalidDate" xml:space="preserve">
+    <value>Ungültiges Datumsformat</value>
+  </data>
+  <data name="DatePicker_SelectDate" xml:space="preserve">
+    <value>Datum auswählen...</value>
+    <comment>Placeholder text for date picker</comment>
+  </data>
+  <data name="IconFontHelper_Exception" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Login_Cancel" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Login_Connect" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Login_Domain" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Login_Login" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Login_Password" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Login_Username" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="NavigationPane_CollapseTooltip" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="NavigationPane_ExpandTooltip" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="NavigationPane_ToggleTooltip" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="PasswordBox_ShowHideTooltip" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_AutoScale" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_Baseline" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_Chart" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_ClearBaseline" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_Coordinates" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_DefaultWindowTitle" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_DrawTrendLine" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_Error" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_ErrorOpeningWindow" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_HideCursors" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_MarkPeaks" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_Messagebox_Error" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_OpenInNewWindow" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_RemoveAll" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_RemovePeaks" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_RemoveTrendLine" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_ResetCursors" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_Series" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_SetBaseline" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_ShowCursors" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_ShowOriginalData" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_SubtractBaseline" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_Trendline" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Plotcontrol_TrendlineNumber" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Status_NotSelected" xml:space="preserve">
+    <value>Nicht ausgewählt</value>
+    <comment>No selection status message</comment>
+  </data>
+  <data name="Status_Selected" xml:space="preserve">
+    <value>Ausgewählt</value>
+    <comment>Selection status message</comment>
+  </data>
+  <data name="TimePicker_Apply" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="TimePicker_Cancel" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="TimePicker_DefaultTime" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="TimePicker_Hour" xml:space="preserve">
+    <value>Std</value>
+    <comment>Hour label in time picker</comment>
+  </data>
+  <data name="TimePicker_InvalidTimeFormat" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="TimePicker_Minute" xml:space="preserve">
+    <value>Min</value>
+    <comment>Minute label in time picker</comment>
+  </data>
+  <data name="TimePicker_SelectTime" xml:space="preserve">
+    <value>Zeit auswählen...</value>
+    <comment>Placeholder text for time picker</comment>
+  </data>
+  <data name="Validation_InvalidDate" xml:space="preserve">
+    <value>Bitte geben Sie ein gültiges Datum ein</value>
+    <comment>Invalid date validation message</comment>
+  </data>
+  <data name="Validation_InvalidEmail" xml:space="preserve">
+    <value>Bitte geben Sie eine gültige E-Mail-Adresse ein</value>
+    <comment>Invalid email validation message</comment>
+  </data>
+  <data name="Validation_InvalidFormat" xml:space="preserve">
+    <value>Ungültiges Format</value>
+    <comment>Invalid format validation message</comment>
+  </data>
+  <data name="Validation_InvalidNumber" xml:space="preserve">
+    <value>Bitte geben Sie eine gültige Zahl ein</value>
+    <comment>Invalid number validation message</comment>
+  </data>
+  <data name="Validation_InvalidTime" xml:space="preserve">
+    <value>Bitte geben Sie eine gültige Zeit ein</value>
+    <comment>Invalid time validation message</comment>
+  </data>
+  <data name="Validation_MaxLength" xml:space="preserve">
+    <value>Maximallänge ist {0} Zeichen</value>
+    <comment>Maximum length validation message</comment>
+  </data>
+  <data name="Validation_MaxValue" xml:space="preserve">
+    <value>Wert darf {0} nicht überschreiten</value>
+    <comment>Maximum value validation message</comment>
+  </data>
+  <data name="Validation_MinLength" xml:space="preserve">
+    <value>Mindestlänge ist {0} Zeichen</value>
+    <comment>Minimum length validation message</comment>
+  </data>
+  <data name="Validation_MinValue" xml:space="preserve">
+    <value>Wert muss mindestens {0} sein</value>
+    <comment>Minimum value validation message</comment>
+  </data>
+  <data name="Validation_Password_Required" xml:space="preserve">
+    <value>Bitte Passwort eingeben</value>
+  </data>
+  <data name="Validation_PatternStrategy_Null_Empty" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Validation_PatternStrategy_Regex" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="Validation_Required" xml:space="preserve">
+    <value>Dieses Feld ist erforderlich</value>
+    <comment>Required field validation message</comment>
+  </data>
+  <data name="WorkflowNavigator_DefaultStepTitle" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+</root>

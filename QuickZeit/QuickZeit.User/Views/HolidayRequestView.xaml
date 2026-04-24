@@ -1,0 +1,139 @@
+<UserControl x:Class="QuickZeit.User.Views.HolidayRequestView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:qz="clr-namespace:QzUI;assembly=QzUI"
+             xmlns:icons="clr-namespace:QzUI.Common;assembly=QzUI"
+             mc:Ignorable="d" 
+             d:DesignHeight="700" d:DesignWidth="1080">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Titel -->
+        <TextBlock Grid.Row="0" Text="Urlaubsantrag" 
+                   FontSize="28" FontWeight="SemiBold" 
+                   Foreground="#2E3192" Margin="0,0,0,20"/>
+
+        <!-- Hauptbereich mit Kalender-Grafik und Erklärungstext -->
+        <Grid Grid.Row="1">
+            <Border Background="White" 
+                    CornerRadius="15" 
+                    Padding="30"
+                    BorderThickness="1"
+                    BorderBrush="#E0E0E0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Erklärungstext -->
+                    <TextBlock Grid.Row="0" 
+                               TextWrapping="Wrap" 
+                               FontSize="16" 
+                               Margin="0,0,0,30">
+                        Hier können Sie einfach und schnell Ihren Urlaubsantrag einreichen. 
+                        Klicken Sie auf den Button "Urlaubsantrag erstellen", um das Formular zu öffnen.
+                    </TextBlock>
+
+                    <!-- Kalender-Illustration (dekorativ) -->
+                    <Grid Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Border Width="300" 
+                                Background="#F5F9FF"
+                                CornerRadius="15" 
+                                BorderThickness="2" 
+                                BorderBrush="#2E3192" Margin="0,0,0,-46">
+
+                            <Grid>
+                                <!-- Kalender Header -->
+                                <Border Height="60" 
+                                        VerticalAlignment="Top" 
+                                        Background="#2E3192" 
+                                        CornerRadius="12,12,0,0">
+                                    <TextBlock Text="Urlaubskalender" 
+                                               Foreground="White" 
+                                               FontSize="20" 
+                                               FontWeight="SemiBold" 
+                                               HorizontalAlignment="Center" 
+                                               VerticalAlignment="Center"/>
+                                </Border>
+
+                                <!-- Kalender-Symbole -->
+                                <StackPanel Margin="0,80,0,0">
+                                    <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_Airplane}"
+                                                      Width="80" Height="80"
+                                                      Foreground="#2E3192"
+                                                      HorizontalAlignment="Center"/>
+
+                                    <TextBlock Text="Genießen Sie Ihren Urlaub!" 
+                                               Foreground="#2E3192" 
+                                               FontSize="18" 
+                                               FontWeight="SemiBold" 
+                                               HorizontalAlignment="Center" 
+                                               Margin="0,20,0,20"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <!-- Hinweise -->
+                    <StackPanel Grid.Row="2" Margin="0,30,0,0">
+                        <TextBlock Text="Hinweise:" 
+                                   FontWeight="Bold" 
+                                   Margin="0,0,0,10"/>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,5">
+                            <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_CheckMark}"
+                                              Width="18" Height="18" Foreground="#4CAF50"
+                                              VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBlock Text="Urlaubsanträge müssen mindestens 2 Wochen im Voraus eingereicht werden." 
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,5">
+                            <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_CheckMark}"
+                                              Width="18" Height="18" Foreground="#4CAF50"
+                                              VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBlock Text="Die Genehmigung erfolgt in der Regel innerhalb von 3 Arbeitstagen." 
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,5">
+                            <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_CheckMark}"
+                                              Width="18" Height="18" Foreground="#4CAF50"
+                                              VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBlock Text="Tragen Sie im Formular die gewünschten Urlaubstage ein und senden Sie den Antrag ab." 
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Button -->
+        <Button Grid.Row="2" 
+                Command="{Binding OpenUrlaubsFormularCommand}" 
+                Padding="20,15" 
+                Margin="0,20,0,0"
+                Background="#2E3192" 
+                Foreground="White" 
+                BorderThickness="0" 
+                
+                HorizontalAlignment="Center">
+            <StackPanel Orientation="Horizontal">
+                <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_Add}"
+                                  Width="24" Height="24" Margin="0,0,10,0" Foreground="White"/>
+                <TextBlock Text="Urlaubsantrag erstellen" 
+                           FontSize="18" 
+                           FontWeight="Medium"/>
+            </StackPanel>
+        </Button>
+    </Grid>
+</UserControl>

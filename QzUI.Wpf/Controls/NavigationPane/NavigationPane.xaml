@@ -1,0 +1,214 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:QzUI_Common="clr-namespace:QzUI.Common"
+                    xmlns:QzUI="clr-namespace:QzUI"
+                    xmlns:QzUI_Properties="clr-namespace:QzUI.Properties">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/QzUI;component/Themes/QzUIColorsAndBrushes.xaml" />
+        <ResourceDictionary Source="/QzUI;component/Themes/QzUIFonts.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!--  Toggle Button Style for Collapse/Expand  -->
+    <Style x:Key="NavigationPaneToggleButtonStyle"
+           TargetType="ToggleButton">
+        <Setter Property="Background"
+                Value="Transparent" />
+        <Setter Property="BorderBrush"
+                Value="{StaticResource QzUI.SolidColorBrush.Gray}" />
+        <Setter Property="BorderThickness"
+                Value="0" />
+        <Setter Property="Cursor"
+                Value="Hand" />
+        <Setter Property="Height"
+                Value="30" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="2">
+                        <Grid>
+                            <!--  Expand Icon (when expanded/open) - shows cancel icon to collapse  -->
+                            <TextBlock x:Name="ExpandIcon"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       FontFamily="{StaticResource QzUI.IconFontFamily}"
+                                       FontSize="16"
+                                       Foreground="{StaticResource QzUI.SolidColorBrush.QzUIDark}"
+                                       Text="&#xE711;"
+                                       ToolTip="{x:Static QzUI_Properties:Resources.NavigationPane_CollapseTooltip}" />
+
+                            <!--  Collapse Icon (when collapsed/closed) - shows hamburger menu to expand  -->
+                            <TextBlock x:Name="CollapseIcon"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       FontFamily="{StaticResource QzUI.IconFontFamily}"
+                                       FontSize="16"
+                                       Foreground="{StaticResource QzUI.SolidColorBrush.QzUIDark}"
+                                       Text="&#xE700;"
+                                       ToolTip="{x:Static QzUI_Properties:Resources.NavigationPane_ExpandTooltip}"
+                                       Visibility="Collapsed" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <!--  When collapsed, show collapse icon  -->
+                        <Trigger Property="IsChecked"
+                                 Value="True">
+                            <Setter TargetName="ExpandIcon"
+                                    Property="Visibility"
+                                    Value="Collapsed" />
+                            <Setter TargetName="CollapseIcon"
+                                    Property="Visibility"
+                                    Value="Visible" />
+                        </Trigger>
+                        <!--  Hover effect  -->
+                        <Trigger Property="IsMouseOver"
+                                 Value="True">
+                            <Setter Property="Background"
+                                    Value="{StaticResource QzUI.SolidColorBrush.QzUISoftBlue}" />
+                        </Trigger>
+                        <!--  Press effect  -->
+                        <Trigger Property="IsPressed"
+                                 Value="True">
+                            <Setter Property="Background"
+                                    Value="{StaticResource QzUI.SolidColorBrush.LightBlue}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Width"
+                Value="30" />
+    </Style>
+
+    <!--  Default Navigation Pane Style  -->
+    <Style TargetType="{x:Type QzUI:NavigationPane}">
+        <Setter Property="Background"
+                Value="{StaticResource QzUI.SolidColorBrush.White}" />
+        <Setter Property="BorderBrush"
+                Value="{StaticResource QzUI.SolidColorBrush.Gray}" />
+        <Setter Property="BorderThickness"
+                Value="0,0,1,0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type QzUI:NavigationPane}">
+                    <Border x:Name="PART_RootBorder"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <!--  Header row  -->
+                                <RowDefinition Height="Auto" />
+                                <!--  Content row  -->
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <!--  Header Area  -->
+                            <Border x:Name="PART_HeaderBorder"
+                                    Grid.Row="0"
+                                    Background="{TemplateBinding HeaderBackground}"
+                                    BorderBrush="{StaticResource QzUI.SolidColorBrush.QzUIMediumBlue}"
+                                    BorderThickness="0,0,0,1">
+                                <Grid Height="50">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <!--  Header Content  -->
+                                    <ContentPresenter x:Name="PART_HeaderContent"
+                                                      Grid.Column="0"
+                                                      Margin="20,0,0,0"
+                                                      VerticalAlignment="Center"
+                                                      Content="{TemplateBinding Header}">
+                                        <ContentPresenter.Resources>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="FontSize"
+                                                        Value="15" />
+                                                <Setter Property="FontWeight"
+                                                        Value="SemiBold" />
+                                                <Setter Property="Foreground"
+                                                        Value="{StaticResource QzUI.SolidColorBrush.QzUIDark}" />
+                                            </Style>
+                                        </ContentPresenter.Resources>
+                                    </ContentPresenter>
+                                    <ToggleButton Grid.Column="1"
+                                                  Margin="0,0,10,0"
+                                                  IsChecked="{Binding IsCollapsed, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                                  Style="{StaticResource NavigationPaneToggleButtonStyle}"
+                                                  ToolTip="{x:Static QzUI_Properties:Resources.NavigationPane_ToggleTooltip}" />
+                                </Grid>
+                            </Border>
+
+                            <!--  Content Area  -->
+                            <Border x:Name="PART_ContentBorder"
+                                    Grid.Row="1"
+                                    Padding="5">
+                                <Grid>
+                                    <!--  Normal Content (when expanded)  -->
+                                    <ContentPresenter x:Name="PART_Content"
+                                                      Content="{TemplateBinding Content}"
+                                                      ContentTemplate="{TemplateBinding ContentTemplate}" />
+
+                                    <!--  Vertical Text (when collapsed)  -->
+                                    <TextBlock x:Name="PART_CollapsedText"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               FontSize="15"
+                                               FontWeight="Normal"
+                                               Foreground="{StaticResource QzUI.SolidColorBrush.QzUIDark}"
+                                               Text="{TemplateBinding Header}"
+                                               Visibility="Collapsed">
+                                        <TextBlock.LayoutTransform>
+                                            <TransformGroup>
+                                                <ScaleTransform ScaleX="1.2"
+                                                                ScaleY="1.0" />
+                                                <RotateTransform Angle="-90" />
+                                            </TransformGroup>
+                                        </TextBlock.LayoutTransform>
+                                    </TextBlock>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="HeaderBackground"
+                                 Value="{x:Null}">
+                            <Setter TargetName="PART_HeaderBorder"
+                                    Property="Background"
+                                    Value="{StaticResource QzUI.SolidColorBrush.LightGray}" />
+                        </Trigger>
+                        <Trigger Property="IsCollapsed"
+                                 Value="False">
+                            <Setter TargetName="PART_HeaderContent"
+                                    Property="Visibility"
+                                    Value="Visible" />
+                            <Setter TargetName="PART_RootBorder"
+                                    Property="Width"
+                                    Value="{Binding ExpandedWidth, RelativeSource={RelativeSource TemplatedParent}}" />
+                        </Trigger>
+                        <Trigger Property="IsCollapsed"
+                                 Value="True">
+                            <Setter TargetName="PART_HeaderContent"
+                                    Property="Visibility"
+                                    Value="Collapsed" />
+                            <Setter TargetName="PART_Content"
+                                    Property="Visibility"
+                                    Value="Collapsed" />
+                            <Setter TargetName="PART_CollapsedText"
+                                    Property="Visibility"
+                                    Value="Visible" />
+                            <Setter TargetName="PART_RootBorder"
+                                    Property="Width"
+                                    Value="{Binding CollapsedWidth, RelativeSource={RelativeSource TemplatedParent}}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

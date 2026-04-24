@@ -1,0 +1,143 @@
+<UserControl x:Class="QuickZeit.Admin.Views.RegisterView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:qz="clr-namespace:QzUI;assembly=QzUI"
+             xmlns:icons="clr-namespace:QzUI.Common;assembly=QzUI"
+             mc:Ignorable="d"
+             d:DesignHeight="560" d:DesignWidth="360"
+             Background="White">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/QzUI;component/Controls/ComboBox/ComboBox.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Width="320" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,20,0,20">
+
+            <TextBlock Text="{Binding Title}"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Foreground="#1E2761"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,25"/>
+
+            <!-- Name -->
+            <TextBlock Text="Name" Margin="0,0,0,5" FontWeight="Medium"/>
+            <qz:TextBox x:Name="txtName"
+                        Height="40"
+                        FontSize="14"
+                        VerticalContentAlignment="Center"
+                        Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                        Watermark="Vollständiger Name"
+                        Margin="0,0,0,15"/>
+
+            <!-- E-Mail -->
+            <TextBlock Text="E-Mail" Margin="0,0,0,5" FontWeight="Medium"/>
+            <qz:TextBox x:Name="txtEmail"
+                        Height="40"
+                        FontSize="14"
+                        VerticalContentAlignment="Center"
+                        IsEnabled="{Binding IsEmailEnabled}"
+                        Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}"
+                        Watermark="E-Mail Adresse"
+                        Margin="0,0,0,15"/>
+
+            <!-- Position -->
+            <TextBlock Text="Position" Margin="0,0,0,5" FontWeight="Medium"/>
+            <qz:TextBox x:Name="txtPosition"
+                        Height="40"
+                        FontSize="14"
+                        VerticalContentAlignment="Center"
+                        Text="{Binding Position, UpdateSourceTrigger=PropertyChanged}"
+                        Watermark="Position / Abteilung"
+                        Margin="0,0,0,15"/>
+
+            <!-- Passwort -->
+            <TextBlock Text="Passwort" Margin="0,0,0,5" FontWeight="Medium"
+                       Visibility="{Binding EditVisibility}"/>
+            <PasswordBox x:Name="txtPassword"
+                         Height="40"
+                         FontSize="14"
+                         VerticalContentAlignment="Center"
+                         Visibility="{Binding EditVisibility}"
+                         Margin="0,0,0,15"/>
+
+            <!-- Projekt -->
+            <TextBlock Text="Projekt" Margin="0,0,0,5" FontWeight="Medium"/>
+            <ComboBox Style="{StaticResource QzUI.ComboBoxStyle}"
+                      Height="40"
+                      ItemsSource="{Binding Projects}"
+                      SelectedItem="{Binding SelectedProject, Mode=TwoWay}"
+                      Margin="0,0,0,20">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Name}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <!-- Fehlermeldung -->
+            <TextBlock Text="{Binding ErrorMessage}"
+                       Foreground="#DC2626"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,10"
+                       FontSize="13"/>
+
+            <!-- Erstellen-Button -->
+            <Button Height="42"
+                    Background="#1E2761"
+                    Foreground="White"
+                    FontSize="14"
+                    FontWeight="SemiBold"
+                    Cursor="Hand"
+                    Visibility="{Binding EditVisibility}"
+                    Command="{Binding RegisterCommand}"
+                    CommandParameter="{Binding ElementName=txtPassword}">
+                <StackPanel Orientation="Horizontal">
+                    <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_AddFriend}"
+                                      Width="16" Height="16"
+                                      Foreground="White"
+                                      VerticalAlignment="Center"
+                                      Margin="0,0,8,0"/>
+                    <TextBlock Text="Mitarbeiter erstellen" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="6"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+            <!-- Speichern-Button -->
+            <Button Height="42"
+                    Background="#1E2761"
+                    Foreground="White"
+                    FontSize="14"
+                    FontWeight="SemiBold"
+                    Cursor="Hand"
+                    Visibility="{Binding RegisterVisibility}"
+                    Command="{Binding EditCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_Save}"
+                                      Width="16" Height="16"
+                                      Foreground="White"
+                                      VerticalAlignment="Center"
+                                      Margin="0,0,8,0"/>
+                    <TextBlock Text="Änderungen speichern" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="6"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

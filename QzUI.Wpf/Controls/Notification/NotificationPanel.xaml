@@ -1,0 +1,264 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:QzUI="clr-namespace:QzUI"
+                    xmlns:QzUI_Converters="clr-namespace:QzUI.Converters"
+                    xmlns:QzUI_Common="clr-namespace:QzUI.Common">
+
+    <QzUI_Converters:SeverityToIconConverter x:Key="SeverityToIconConverter" />
+    <QzUI_Converters:SeverityToIconBrushConverter x:Key="SeverityToIconBrushConverter" />
+    <QzUI_Converters:SeverityToBackgroundConverter x:Key="SeverityToBackgroundConverter" />
+    <QzUI_Converters:TimeStampToRelativeTimeConverter x:Key="TimeStampToRelativeTimeConverter" />
+    <QzUI_Converters:EmptyCollectionToVisibilityConverter x:Key="EmptyCollectionToVisibilityConverter" />
+    <QzUI:StringNotNullOrEmptyToVisibilityConverter x:Key="StringNotNullOrEmptyToVisibilityConverter" />
+
+    <!-- Close button style for notification items -->
+    <Style x:Key="NotificationCloseButtonStyle"
+           TargetType="Button">
+        <Setter Property="Background"
+                Value="Transparent" />
+        <Setter Property="BorderThickness"
+                Value="0" />
+        <Setter Property="Cursor"
+                Value="Hand" />
+        <Setter Property="Width"
+                Value="20" />
+        <Setter Property="Height"
+                Value="20" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <TextBlock x:Name="CloseText"
+                                   Text="&#x2715;"
+                                   FontSize="12"
+                                   FontWeight="Normal"
+                                   Opacity="0.7"
+                                   Foreground="{DynamicResource QzUI.SolidColorBrush.DarkNavy}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver"
+                                 Value="True">
+                            <Setter TargetName="CloseText"
+                                    Property="FontWeight"
+                                    Value="Bold" />
+                            <Setter TargetName="CloseText"
+                                    Property="Opacity"
+                                    Value="1" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Notification Item DataTemplate -->
+    <DataTemplate x:Key="NotificationItemTemplate">
+        <Border x:Name="ItemBorder"
+                Background="{Binding Severity, 
+                Converter={StaticResource SeverityToBackgroundConverter}}"
+                BorderBrush="{DynamicResource QzUI.SolidColorBrush.PaleGrey}"
+                BorderThickness="1"
+                Margin="5,0,5,5"
+                Width="300">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="24" />
+                    <ColumnDefinition Width="6" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="60" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="12" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10" />
+                    <RowDefinition Height="24" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="10" />
+                </Grid.RowDefinitions>
+
+                <!-- Severity Icon -->
+                <TextBlock Grid.Row="1"
+                           Grid.Column="1"
+                           Text="{Binding Severity, 
+                           Converter={StaticResource SeverityToIconConverter}}"
+                           FontFamily="{Binding IconFontFamily, 
+                           RelativeSource={RelativeSource AncestorType=QzUI:NotificationPanel}}"
+                           FontSize="20"
+                           Foreground="{Binding Severity, 
+                           Converter={StaticResource SeverityToIconBrushConverter}}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+
+                <!-- Caption -->
+                <TextBlock Grid.Row="1"
+                           Grid.Column="3"
+                           Text="{Binding Caption}"
+                           FontWeight="Regular"
+                           FontSize="14"
+                           TextTrimming="CharacterEllipsis"
+                           TextWrapping="Wrap"
+                           Foreground="{DynamicResource QzUI.SolidColorBrush.DarkNavy}" />
+
+                <!-- Details -->
+                <TextBlock Grid.Row="2"
+                           Grid.Column="3"
+                           Text="{Binding Details}"
+                           FontWeight="Regular"
+                           FontSize="12"
+                           Opacity="0.8"
+                           TextWrapping="Wrap"
+                           Foreground="{DynamicResource QzUI.SolidColorBrush.DarkNavy}"
+                           Visibility="{Binding Details, 
+                           Converter={StaticResource StringNotNullOrEmptyToVisibilityConverter}}" />
+
+                <!-- Timestamp -->
+                <TextBlock Grid.Row="2"
+                           Grid.Column="4"
+                           Grid.ColumnSpan="2"
+                           Text="{Binding TimeStamp, 
+                           StringFormat='{}{0:hh:mm tt}'}"
+                           FontWeight="Regular"
+                           FontSize="12"
+                           Opacity="0.8"
+                           HorizontalAlignment="Right"
+                           Foreground="{DynamicResource QzUI.SolidColorBrush.DarkNavy}" />
+
+                <!-- Close Button -->
+                <Button Grid.Row="0"
+                        Grid.RowSpan="2"
+                        Grid.Column="5"
+                        Grid.ColumnSpan="2"
+                        Margin="4"
+                        Style="{StaticResource NotificationCloseButtonStyle}"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Command="{Binding DismissNotificationCommand, 
+                        RelativeSource={RelativeSource AncestorType=QzUI:NotificationPanel}}"
+                        CommandParameter="{Binding}" />
+            </Grid>
+        </Border>
+    </DataTemplate>
+
+    <!-- Header Close Button Style -->
+    <Style x:Key="HeaderCloseButtonStyle"
+           TargetType="Button">
+        <Setter Property="Background"
+                Value="Transparent" />
+        <Setter Property="BorderThickness"
+                Value="0" />
+        <Setter Property="Cursor"
+                Value="Hand" />
+        <Setter Property="Width"
+                Value="16" />
+        <Setter Property="Height"
+                Value="16" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <TextBlock x:Name="CloseIcon"
+                                   Text="&#x2715;"
+                                   FontSize="14"
+                                   Foreground="{DynamicResource QzUI.SolidColorBrush.DarkNavy}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver"
+                                 Value="True">
+                            <Setter TargetName="CloseIcon"
+                                    Property="FontWeight"
+                                    Value="Bold" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type QzUI:NotificationPanel}">
+        <Setter Property="Width"
+                Value="332" />
+        <Setter Property="Background"
+                Value="{DynamicResource QzUI.SolidColorBrush.White}" />
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource QzUI.SolidColorBrush.PaleGrey}" />
+        <Setter Property="BorderThickness"
+                Value="1,1,0,1" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type QzUI:NotificationPanel}">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            MinWidth="300">
+                        <DockPanel LastChildFill="True">
+                            <!-- Header -->
+                            <DockPanel DockPanel.Dock="Top"
+                                       Margin="5,3,5,8">
+                                <TextBlock DockPanel.Dock="Left"
+                                           Text="{TemplateBinding HeaderText}"
+                                           Foreground="{DynamicResource QzUI.SolidColorBrush.DarkNavy}"
+                                           FontSize="18"
+                                           VerticalAlignment="Center" />
+                                <Button DockPanel.Dock="Right"
+                                        Style="{StaticResource HeaderCloseButtonStyle}"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Top"
+                                        Margin="0,10,4,0"
+                                        Command="{TemplateBinding CloseCommand}" />
+                            </DockPanel>
+
+                            <!-- Empty State -->
+                            <TextBlock DockPanel.Dock="Top"
+                                       Text="{TemplateBinding EmptyMessage}"
+                                       Foreground="{DynamicResource QzUI.SolidColorBrush.MediumGrey}"
+                                       FontSize="13"
+                                       HorizontalAlignment="Center"
+                                       Margin="20"
+                                       Visibility="{Binding NotificationService.TotalNotificationCount, 
+                                       RelativeSource={RelativeSource TemplatedParent}, 
+                                       Converter={StaticResource EmptyCollectionToVisibilityConverter}}" />
+
+                            <!-- Notifications ListBox -->
+                            <ListBox ItemsSource="{Binding NotificationService.Notifications, 
+                                     RelativeSource={RelativeSource TemplatedParent}}"
+                                     ItemTemplate="{StaticResource NotificationItemTemplate}"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     HorizontalContentAlignment="Stretch"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                     Visibility="{Binding NotificationService.TotalNotificationCount, 
+                                     RelativeSource={RelativeSource TemplatedParent}, 
+                                     Converter={StaticResource EmptyCollectionToVisibilityConverter}, 
+                                     ConverterParameter=Invert}">
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem">
+                                        <Setter Property="Padding"
+                                                Value="0" />
+                                        <Setter Property="Margin"
+                                                Value="0" />
+                                        <Setter Property="HorizontalContentAlignment"
+                                                Value="Stretch" />
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="ListBoxItem">
+                                                    <ContentPresenter />
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                            </ListBox>
+                        </DockPanel>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

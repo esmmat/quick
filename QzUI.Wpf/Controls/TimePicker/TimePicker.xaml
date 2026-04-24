@@ -1,0 +1,433 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:QzUI_Common="clr-namespace:QzUI.Common"
+                    xmlns:QzUI_Localization="clr-namespace:QzUI.Localization"
+                    xmlns:QzUI="clr-namespace:QzUI"
+                    xmlns:QzUI_Properties="clr-namespace:QzUI.Properties">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/QzUI;component/Themes/QzUIColorsAndBrushes.xaml" />
+        <ResourceDictionary Source="/QzUI;component/Themes/QzUIFonts.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!--  Drop shadow effect for popups  -->
+    <DropShadowEffect x:Key="DropShadowEffect"
+                      BlurRadius="16"
+                      Direction="270"
+                      Opacity="0.2"
+                      ShadowDepth="8"
+                      Color="{StaticResource QzUI.Color.Black}" />
+
+    <!--  Style 1  -->
+    <Style x:Key="QzUI.SliderTimePickerStyle"
+           TargetType="{x:Type QzUI:TimePicker}">
+        <Setter Property="Background"
+                Value="White" />
+        <Setter Property="BorderBrush"
+                Value="{StaticResource QzUI.SolidColorBrush.SoftGrey}" />
+        <Setter Property="BorderThickness"
+                Value="1" />
+        <Setter Property="Foreground"
+                Value="#333333" />
+        <Setter Property="MinHeight"
+                Value="26" />
+        <Setter Property="Padding"
+                Value="10,6" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type QzUI:TimePicker}">
+                    <Grid>
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBox x:Name="PART_TextBox"
+                                         Grid.Column="0"
+                                         Padding="{TemplateBinding Padding}"
+                                         VerticalAlignment="Center"
+                                         Background="{StaticResource QzUI.SolidColorBrush.Transparent}"
+                                         BorderThickness="0"
+                                         FontSize="14"
+                                         Foreground="{TemplateBinding Foreground}" />
+
+                                <Button x:Name="PART_ClockButton"
+                                        Grid.Column="1"
+                                        Width="20"
+                                        Height="20"
+                                        Margin="6,0"
+                                        Background="{StaticResource QzUI.SolidColorBrush.Transparent}"
+                                        BorderThickness="0"
+                                        Cursor="Hand">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="buttonBorder"
+                                                    Background="{TemplateBinding Background}"
+                                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}">
+                                                <TextBlock HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"
+                                                           FontFamily="{StaticResource QzUI.IconFontFamily}"
+                                                           FontSize="14"
+                                                           Text="{x:Static QzUI_Common:FluentIcons.Glyph_Recent}" />
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </Grid>
+                        </Border>
+
+                        <!--  Popup  -->
+                        <Popup x:Name="PART_Popup"
+                               AllowsTransparency="True"
+                               Placement="Bottom"
+                               PlacementTarget="{Binding ElementName=border}"
+                               PopupAnimation="Slide"
+                               StaysOpen="False">
+                            <Border MinWidth="300"
+                                    Padding="20"
+                                    Background="{StaticResource QzUI.SolidColorBrush.White}"
+                                    BorderBrush="{StaticResource QzUI.SolidColorBrush.Grey}"
+                                    BorderThickness="1">
+                                <StackPanel>
+                                    <!--  Header  -->
+                                    <TextBlock x:Name="PART_TimeDisplay"
+                                               Margin="0,0,0,20"
+                                               HorizontalAlignment="Center"
+                                               FontSize="20"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource QzUI.SolidColorBrush.DarkNavy}"
+                                               Text="{x:Static QzUI_Properties:Resources.TimePicker_DefaultTime}" />
+
+                                    <!--  Hour Slider  -->
+                                    <StackPanel Margin="0,0,0,16">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <TextBlock Grid.Column="0"
+                                                       Width="40"
+                                                       VerticalAlignment="Center"
+                                                       FontSize="13"
+                                                       Foreground="{StaticResource QzUI.SolidColorBrush.MediumGrey}"
+                                                       Text="{QzUI_Localization:Localize TimePicker_Hour}" />
+
+                                            <Slider x:Name="PART_HourSlider"
+                                                    Grid.Column="1"
+                                                    Height="20"
+                                                    Margin="12,0"
+                                                    IsSnapToTickEnabled="True"
+                                                    Maximum="12"
+                                                    Minimum="1"
+                                                    TickFrequency="1"
+                                                    Value="10" />
+
+                                            <TextBlock x:Name="PART_HourValue"
+                                                       Grid.Column="2"
+                                                       Width="25"
+                                                       VerticalAlignment="Center"
+                                                       FontSize="13"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{StaticResource QzUI.SolidColorBrush.QzUIBlue}"
+                                                       Text="10"
+                                                       TextAlignment="Right" />
+                                        </Grid>
+                                    </StackPanel>
+
+                                    <!--  Minutes Slider  -->
+                                    <StackPanel Margin="0,0,0,20">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <TextBlock Grid.Column="0"
+                                                       Width="40"
+                                                       VerticalAlignment="Center"
+                                                       FontSize="13"
+                                                       Foreground="{StaticResource QzUI.SolidColorBrush.MediumGrey}"
+                                                       Text="{QzUI_Localization:Localize TimePicker_Minute}" />
+
+                                            <Slider x:Name="PART_MinuteSlider"
+                                                    Grid.Column="1"
+                                                    Height="20"
+                                                    Margin="12,0"
+                                                    IsSnapToTickEnabled="True"
+                                                    Maximum="59"
+                                                    Minimum="0"
+                                                    TickFrequency="1"
+                                                    Value="0" />
+
+                                            <TextBlock x:Name="PART_MinuteValue"
+                                                       Grid.Column="2"
+                                                       Width="25"
+                                                       VerticalAlignment="Center"
+                                                       FontSize="13"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{StaticResource QzUI.SolidColorBrush.QzUIBlue}"
+                                                       Text="00"
+                                                       TextAlignment="Right" />
+                                        </Grid>
+                                    </StackPanel>
+
+                                    <!--  AM/PM and Buttons  -->
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <!--  AM/PM Buttons  -->
+                                        <StackPanel Grid.Column="0"
+                                                    Orientation="Horizontal">
+                                            <ToggleButton x:Name="PART_AMButton"
+                                                          Width="38"
+                                                          Height="30"
+                                                          Margin="0,0,3,0"
+                                                          Background="{StaticResource QzUI.SolidColorBrush.Transparent}"
+                                                          BorderThickness="0"
+                                                          FontSize="12"
+                                                          Foreground="{StaticResource QzUI.SolidColorBrush.MediumGrey}"
+                                                          IsChecked="True" />
+                                            <ToggleButton x:Name="PART_PMButton"
+                                                          Width="38"
+                                                          Height="30"
+                                                          Background="{StaticResource QzUI.SolidColorBrush.Transparent}"
+                                                          BorderThickness="0"
+                                                          FontSize="12"
+                                                          Foreground="{StaticResource QzUI.SolidColorBrush.MediumGrey}" />
+                                        </StackPanel>
+
+                                        <!--  Action Buttons  -->
+                                        <Button x:Name="PART_CancelButton"
+                                                Grid.Column="2"
+                                                Height="30"
+                                                MinWidth="60"
+                                                Margin="0,0,6,0"
+                                                Background="{StaticResource QzUI.SolidColorBrush.Transparent}"
+                                                BorderBrush="{StaticResource QzUI.SolidColorBrush.Grey}"
+                                                BorderThickness="1"
+                                                Content="{x:Static QzUI_Properties:Resources.TimePicker_Cancel}"
+                                                FontSize="12"
+                                                Foreground="{StaticResource QzUI.SolidColorBrush.MediumGrey}" />
+
+                                        <Button x:Name="PART_ApplyButton"
+                                                Grid.Column="3"
+                                                Height="30"
+                                                MinWidth="60"
+                                                Background="#4A90E2"
+                                                BorderThickness="0"
+                                                Content="{x:Static QzUI_Properties:Resources.TimePicker_Apply}"
+                                                FontSize="12"
+                                                Foreground="White" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="QzUI_Common:ValidationHelper.IsErrorState"
+                                 Value="True">
+                            <Setter TargetName="border"
+                                    Property="Background"
+                                    Value="{StaticResource QzUI.Validation.ErrorElementFill}" />
+                            <Setter TargetName="border"
+                                    Property="BorderBrush"
+                                    Value="{StaticResource QzUI.Validation.ErrorElement}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  Style 2  -->
+    <Style x:Key="QzUI.DropdownTimePickerStyle"
+           TargetType="{x:Type QzUI:TimePicker}">
+        <Setter Property="Background"
+                Value="White" />
+        <Setter Property="BorderBrush"
+                Value="{StaticResource QzUI.SolidColorBrush.SoftGrey}" />
+        <Setter Property="BorderThickness"
+                Value="1" />
+        <Setter Property="Foreground"
+                Value="#333333" />
+        <Setter Property="MinHeight"
+                Value="26" />
+        <Setter Property="Padding"
+                Value="8,6" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type QzUI:TimePicker}">
+                    <Grid>
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBox x:Name="PART_TextBox"
+                                         Grid.Column="0"
+                                         Padding="{TemplateBinding Padding}"
+                                         VerticalAlignment="Center"
+                                         Background="{StaticResource QzUI.SolidColorBrush.Transparent}"
+                                         BorderThickness="0"
+                                         FontSize="13"
+                                         Foreground="{TemplateBinding Foreground}" />
+
+                                <Button x:Name="PART_ClockButton"
+                                        Grid.Column="1"
+                                        Width="20"
+                                        Height="20"
+                                        Margin="6,0"
+                                        Background="{StaticResource QzUI.SolidColorBrush.Transparent}"
+                                        BorderThickness="0"
+                                        Cursor="Hand">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="buttonBorder"
+                                                    Background="{TemplateBinding Background}"
+                                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}">
+                                                <TextBlock HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"
+                                                           FontFamily="{StaticResource QzUI.IconFontFamily}"
+                                                           FontSize="14"
+                                                           Text="{x:Static QzUI_Common:FluentIcons.Glyph_Recent}" />
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </Grid>
+                        </Border>
+
+                        <!--  Dropdown Popup  -->
+                        <Popup x:Name="PART_Popup"
+                               AllowsTransparency="True"
+                               Placement="Bottom"
+                               PlacementTarget="{Binding ElementName=border}"
+                               PopupAnimation="Slide"
+                               StaysOpen="False">
+                            <Border MinWidth="300"
+                                    Padding="16"
+                                    Background="{StaticResource QzUI.SolidColorBrush.White}"
+                                    BorderBrush="{StaticResource QzUI.SolidColorBrush.Grey}"
+                                    BorderThickness="1"
+                                    Effect="{StaticResource DropShadowEffect}">
+                                <StackPanel>
+                                    <!--  Time Selectors  -->
+                                    <Grid Margin="0,0,0,16">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="60" />
+                                            <ColumnDefinition Width="8" />
+                                            <ColumnDefinition Width="60" />
+                                            <ColumnDefinition Width="16" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <!--  Hour Dropdown  -->
+                                        <ComboBox x:Name="PART_HourComboBox"
+                                                  Grid.Column="0"
+                                                  Height="32"
+                                                  HorizontalContentAlignment="Center"
+                                                  FontSize="14" />
+
+                                        <TextBlock Grid.Column="1"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="18"
+                                                   FontWeight="Bold"
+                                                   Foreground="{StaticResource QzUI.SolidColorBrush.MediumGrey}"
+                                                   Text=":" />
+
+                                        <!--  Minute Dropdown  -->
+                                        <ComboBox x:Name="PART_MinuteComboBox"
+                                                  Grid.Column="2"
+                                                  Height="32"
+                                                  HorizontalContentAlignment="Center"
+                                                  FontSize="14" />
+
+                                        <!--  AM/PM Toggle  -->
+                                        <StackPanel Grid.Column="4"
+                                                    VerticalAlignment="Center"
+                                                    Orientation="Horizontal">
+                                            <ToggleButton x:Name="PART_AMButton"
+                                                          Width="32"
+                                                          Height="32"
+                                                          Margin="0,0,2,0"
+                                                          Background="{StaticResource QzUI.SolidColorBrush.White}"
+                                                          BorderBrush="#DDDDDD"
+                                                          BorderThickness="1"
+                                                          FontSize="12"
+                                                          Foreground="{StaticResource QzUI.SolidColorBrush.MediumGrey}"
+                                                          IsChecked="True" />
+                                            <ToggleButton x:Name="PART_PMButton"
+                                                          Width="32"
+                                                          Height="32"
+                                                          Background="{StaticResource QzUI.SolidColorBrush.White}"
+                                                          BorderBrush="#DDDDDD"
+                                                          BorderThickness="1"
+                                                          FontSize="12"
+                                                          Foreground="{StaticResource QzUI.SolidColorBrush.MediumGrey}" />
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <!--  Action Buttons  -->
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="8" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <Button x:Name="PART_CancelButton"
+                                                Grid.Column="0"
+                                                Height="32"
+                                                MinWidth="60"
+                                                Background="{StaticResource QzUI.SolidColorBrush.White}"
+                                                BorderBrush="#DDDDDD"
+                                                BorderThickness="1"
+                                                Content="{x:Static QzUI_Properties:Resources.TimePicker_Cancel}"
+                                                FontSize="12"
+                                                Foreground="{StaticResource QzUI.SolidColorBrush.MediumGrey}" />
+                                        <Button x:Name="PART_ApplyButton"
+                                                Grid.Column="2"
+                                                Height="32"
+                                                MinWidth="60"
+                                                Background="#4A90E2"
+                                                BorderThickness="0"
+                                                Content="{x:Static QzUI_Properties:Resources.TimePicker_Apply}"
+                                                FontSize="12"
+                                                Foreground="White" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  Default Style  -->
+    <Style x:Key="QzUI.DefaultTimePickerStyle"
+           BasedOn="{StaticResource QzUI.DropdownTimePickerStyle}"
+           TargetType="{x:Type QzUI:TimePicker}" />
+
+</ResourceDictionary>

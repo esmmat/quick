@@ -1,0 +1,1204 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    xmlns:system="clr-namespace:System;assembly=mscorlib"
+                    xmlns:wpfOptions="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
+                    mc:Ignorable="wpfOptions">
+
+    <!--  ===================================================================  -->
+    <!--  Basic Colors and Brushes  -->
+    <!--  ===================================================================  -->
+
+    <!--  Yellow  -->
+    <Color x:Key="QzUI.Color.Yellow">#FFFFED00</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.Yellow"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Yellow}" />
+
+    <!--  Focus color for controls  -->
+    <Color x:Key="QzUI.Color.Focus">#FF04CCFF</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.Focus"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Focus}" />
+
+    <!--  Green  -->
+    <Color x:Key="QzUI.Color.Green">#FF00B140</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.Green"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Green}" />
+
+    <!--  different shade of green:  -->
+    <Color x:Key="QzUI.Color.BrightGreen">#FF00FF00</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.BrightGreen"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.BrightGreen}" />
+
+    <!--  A slightly darker yellow  -->
+    <Color x:Key="QzUI.Color.GoldenYellow">#FFFFD700</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.GoldenYellow"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.GoldenYellow}" />
+
+    <!--  QzUIBlue  -->
+    <Color x:Key="QzUI.Color.QzUIBlue">#FF0085d5</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.QzUIBlue"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUIBlue}" />
+    <!--  QzUIMediumBlue  -->
+    <Color x:Key="QzUI.Color.QzUIMediumBlue">#FF99CEEE</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.QzUIMediumBlue"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUIMediumBlue}" />
+    <!--  QzUISoftBlue  -->
+    <Color x:Key="QzUI.Color.QzUISoftBlue">#FFCCE7F7</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.QzUISoftBlue"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUISoftBlue}" />
+    <!--  QzUIPaleBlue  -->
+    <Color x:Key="QzUI.Color.QzUIPaleBlue">#FFE5F3FB</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.QzUIPaleBlue"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUIPaleBlue}" />
+    <!--  LuminousBlue  -->
+    <Color x:Key="QzUI.Color.LuminousBlue">#FFE2EEF5</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.LuminousBlue"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.LuminousBlue}" />
+    <!--  PaleLuminousBlue  -->
+    <Color x:Key="QzUI.Color.PaleLuminousBlue">#FFF1F7FA</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.PaleLuminousBlue"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.PaleLuminousBlue}" />
+
+    <!--  Midnight  -->
+    <Color x:Key="QzUI.Color.Midnight">#FF252A30</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.Midnight"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Midnight}" />
+    <!--  DarkGrey  -->
+    <Color x:Key="QzUI.Color.DarkGrey">#FF6C747D</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.DarkGrey"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.DarkGrey}" />
+    <!--  MediumGrey  -->
+    <Color x:Key="QzUI.Color.MediumGrey">#FFA1A7AF</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.MediumGrey"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.MediumGrey}" />
+    <!--  Grey  -->
+    <Color x:Key="QzUI.Color.Grey">#FFC1C6C8</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.Grey"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Grey}" />
+    <!--  SoftGrey  -->
+    <Color x:Key="QzUI.Color.SoftGrey">#FFE1E3E5</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.SoftGrey"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.SoftGrey}" />
+    <!--  PaleGrey  -->
+    <Color x:Key="QzUI.Color.PaleGrey">#FFEAEBED</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.PaleGrey"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.PaleGrey}" />
+    <!--  Gray Extra Pale  -->
+    <Color x:Key="QzUI.Color.GrayExtraPale">#FFF5F5F5</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.GrayExtraPale"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.GrayExtraPale}" />
+    <!--  White  -->
+    <Color x:Key="QzUI.Color.White">#FFFFFFFF</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.White"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.White}" />
+
+    <!--  DarkNavy  -->
+    <Color x:Key="QzUI.Color.DarkNavy">#FF384350</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.DarkNavy"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <!--  NavyTint  -->
+    <Color x:Key="QzUI.Color.NavyTint">#FF4C5662</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.NavyTint"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.NavyTint}" />
+    <!--  SoftNavy  -->
+    <Color x:Key="QzUI.Color.SoftNavy">#FFC1CAD2</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.SoftNavy"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.SoftNavy}" />
+    <!--  NavyExtraLight  -->
+    <Color x:Key="QzUI.Color.NavyExtraLight">#FFFAFAFA</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.NavyExtraLight"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.NavyExtraLight}" />
+
+    <!--  QzUIDark  -->
+    <Color x:Key="QzUI.Color.QzUIDark">#FF225D85</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.QzUIDark"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUIDark}" />
+    <!--  QzUIShade  -->
+    <Color x:Key="QzUI.Color.QzUIShade">#FF037CC2</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.QzUIShade"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUIShade}" />
+    <!--  QzUIMidtone  -->
+    <Color x:Key="QzUI.Color.QzUIMidtone">#FF88C4E8</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.QzUIMidtone"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUIMidtone}" />
+    <!--  QzUITint  -->
+    <Color x:Key="QzUI.Color.QzUITint">#FFC0DEF0</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.QzUITint"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUITint}" />
+    <!--  QzUIMediumBlueOnBlue  -->
+    <Color x:Key="QzUI.Color.QzUIMediumBlueOnBlue">#FF91C9EB</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.QzUIMediumBlueOnBlue"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUIMediumBlueOnBlue}" />
+    <!--  QzUISoftBlueOnBlue  -->
+    <Color x:Key="QzUI.Color.QzUISoftBlueOnBlue">#FFC1E0F3</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.QzUISoftBlueOnBlue"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUISoftBlueOnBlue}" />
+    <!--  QzUIPaleBlueOnBlue  -->
+    <Color x:Key="QzUI.Color.QzUIPaleBlueOnBlue">#FFD8EBF6</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.QzUIPaleBlueOnBlue"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUIPaleBlueOnBlue}" />
+    <!--  Transparent  -->
+    <Color x:Key="QzUI.Color.Transparent">#00FFFFFF</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.Transparent"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Transparent}" />
+
+    <!--  LightPurple  -->
+    <Color x:Key="QzUI.Color.LightPurple">#FFD3BDF5</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.LightPurple"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.LightPurple}" />
+    <!--  LightPeriwinkle  -->
+    <Color x:Key="QzUI.Color.LightPeriwinkle">#FFB5CCF7</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.LightPeriwinkle"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.LightPeriwinkle}" />
+    <!--  LightTeal  -->
+    <Color x:Key="QzUI.Color.LightTeal">#FFACE4E5</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.LightTeal"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.LightTeal}" />
+    <!--  LightGreen  -->
+    <Color x:Key="QzUI.Color.LightGreen">#FFC8E7AE</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.LightGreen"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.LightGreen}" />
+    <!--  LightYellow  -->
+    <Color x:Key="QzUI.Color.LightYellow">#FFFFE399</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.LightYellow"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.LightYellow}" />
+    <!--  LightOrange  -->
+    <Color x:Key="QzUI.Color.LightOrange">#FFFFCE99</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.LightOrange"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.LightOrange}" />
+    <!--  LightRed  -->
+    <Color x:Key="QzUI.Color.LightRed">#FFFEBAAF</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.LightRed"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.LightRed}" />
+
+    <!--  Purple  -->
+    <Color x:Key="QzUI.Color.Purple">#FF925BE5</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.Purple"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Purple}" />
+    <!--  Periwinkle  -->
+    <Color x:Key="QzUI.Color.Periwinkle">#FF4780EA</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.Periwinkle"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Periwinkle}" />
+    <!--  Teal  -->
+    <Color x:Key="QzUI.Color.Teal">#FF2FBCBE</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.Teal"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Teal}" />
+    <!--  StatusGreen  -->
+    <Color x:Key="QzUI.Color.StatusGreen">#FF75C335</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.StatusGreen"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.StatusGreen}" />
+    <!--  StatusYellow  -->
+    <Color x:Key="QzUI.Color.StatusYellow">#FFFFBA00</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.StatusYellow"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.StatusYellow}" />
+    <!--  StatusOrange  -->
+    <Color x:Key="QzUI.Color.StatusOrange">#FFFF8400</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.StatusOrange"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.StatusOrange}" />
+    <!--  StatusRed  -->
+    <Color x:Key="QzUI.Color.StatusRed">#FFFC5236</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.StatusRed"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.StatusRed}" />
+
+    <!--  DarkPurple  -->
+    <Color x:Key="QzUI.Color.DarkPurple">#FF533E71</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.DarkPurple"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.DarkPurple}" />
+    <!--  DarkPeriwinkle  -->
+    <Color x:Key="QzUI.Color.DarkPeriwinkle">#FF36507E</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.DarkPeriwinkle"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.DarkPeriwinkle}" />
+    <!--  DarkTeal  -->
+    <Color x:Key="QzUI.Color.DarkTeal">#FF148082</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.DarkTeal"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.DarkTeal}" />
+    <!--  DarkGreen  -->
+    <Color x:Key="QzUI.Color.DarkGreen">#FF4A8030</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.DarkGreen"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.DarkGreen}" />
+    <!--  DarkYellow  -->
+    <Color x:Key="QzUI.Color.DarkYellow">#FFA57B1B</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.DarkYellow"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.DarkYellow}" />
+    <!--  DarkOrange  -->
+    <Color x:Key="QzUI.Color.DarkOrange">#FFA15819</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.DarkOrange"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.DarkOrange}" />
+    <!--  DarkRed  -->
+    <Color x:Key="QzUI.Color.DarkRed">#FF9D3521</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.DarkRed"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.DarkRed}" />
+
+    <!--  Magenta  -->
+    <Color x:Key="QzUI.Color.Magenta">#FFB73585</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.Magenta"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Magenta}" />
+    <!--  Violet  -->
+    <Color x:Key="QzUI.Color.Violet">#FF6D28AD</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.Violet"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Violet}" />
+    <!--  BrightPurple  -->
+    <Color x:Key="QzUI.Color.BrightPurple">#FFAA53F3</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.BrightPurple"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.BrightPurple}" />
+    <!--  LightBlue  -->
+    <Color x:Key="QzUI.Color.LightBlue">#FF99CEEE</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.LightBlue"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.LightBlue}" />
+    <!--  LightStatusRed  -->
+    <Color x:Key="QzUI.Color.LightStatusRed">#FFFC5236</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.LightStatusRed"
+                     wpfOptions:Freeze="True"
+                     Opacity="0.15"
+                     Color="{StaticResource QzUI.Color.StatusRed}" />
+    <!--  LightStatusGreen (15% opacity)  -->
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.LightStatusGreen"
+                     wpfOptions:Freeze="True"
+                     Opacity="0.15"
+                     Color="{StaticResource QzUI.Color.StatusGreen}" />
+    <!--  LightStatusYellow (15% opacity)  -->
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.LightStatusYellow"
+                     wpfOptions:Freeze="True"
+                     Opacity="0.15"
+                     Color="{StaticResource QzUI.Color.StatusYellow}" />
+    <!--  FogBlue  -->
+    <Color x:Key="QzUI.Color.FogBlue">#FFE8EEF1</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.FogBlue"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.FogBlue}" />
+
+    <!--  Colors from AgilentColorsAndBrushes.xaml  -->
+    <Color x:Key="QzUI.Color.ShadedApple">#FF82CC03</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.ShadedApple"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.ShadedApple}" />
+
+    <Color x:Key="QzUI.Color.DarkApple">#FF4F8C03</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.DarkApple"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.DarkApple}" />
+
+    <Color x:Key="QzUI.Color.Apple">#FF99FF00</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.Apple"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Apple}" />
+
+    <Color x:Key="QzUI.Color.SoftApple">#FFBDFA7D</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.SoftApple"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.SoftApple}" />
+
+    <Color x:Key="QzUI.Color.PaleApple">#FFE3FFC7</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.PaleApple"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.PaleApple}" />
+
+    <Color x:Key="QzUI.Color.StatusBlue">#FF0099FF</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.StatusBlue"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.StatusBlue}" />
+
+    <Color x:Key="QzUI.Color.Blue">#FF0A7EE8</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.Blue"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Blue}" />
+
+    <Color x:Key="QzUI.Color.ShadedBlue">#FF055EC9</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.ShadedBlue"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.ShadedBlue}" />
+
+    <Color x:Key="QzUI.Color.SoftSkyBlue">#FF77D6FC</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.SoftSkyBlue"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.SoftSkyBlue}" />
+
+    <Color x:Key="QzUI.Color.SkyBlue">#FF08BBF9</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.SkyBlue"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.SkyBlue}" />
+
+    <Color x:Key="QzUI.Color.Blueberry">#FF5833CC</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.Blueberry"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Blueberry}" />
+
+    <Color x:Key="QzUI.Color.PaleMagenta">#FFF7B4FC</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.PaleMagenta"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.PaleMagenta}" />
+
+    <Color x:Key="QzUI.Color.SoftMagenta">#FFFF66FF</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.SoftMagenta"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.SoftMagenta}" />
+
+    <Color x:Key="QzUI.Color.StatusMagenta">#FFFF00FF</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.StatusMagenta"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.StatusMagenta}" />
+
+    <Color x:Key="QzUI.Color.Raspberry">#FFFF0099</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.Raspberry"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Raspberry}" />
+
+    <Color x:Key="QzUI.Color.EnclosureGray">#FFF0F2F7</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.EnclosureGray"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.EnclosureGray}" />
+
+    <Color x:Key="QzUI.Color.LightGray">#FFD1D7E1</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.LightGray"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.LightGray}" />
+
+    <Color x:Key="QzUI.Color.Gray">#FFABB1C3</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.Gray"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Gray}" />
+
+    <Color x:Key="QzUI.Color.MediumGray">#FF7D8297</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.MediumGray"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.MediumGray}" />
+
+    <Color x:Key="QzUI.Color.DarkGray">#FF495268</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.DarkGray"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.DarkGray}" />
+
+    <Color x:Key="QzUI.Color.Anthracite">#FF293347</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.Anthracite"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Anthracite}" />
+
+    <Color x:Key="QzUI.Color.Black">#FF081B2F</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.Black"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Black}" />
+
+    <Color x:Key="QzUI.Color.PaleBlue">#FF90D2FF</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.PaleBlue"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.PaleBlue}" />
+
+    <Color x:Key="QzUI.Color.DarkBlue">#FF07439B</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.DarkBlue"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.DarkBlue}" />
+
+    <Color x:Key="QzUI.Color.Red">#FFE72503</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.Red"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Red}" />
+
+    <Color x:Key="QzUI.Color.PaleRed">#FFFECBC3</Color>
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.PaleRed"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.PaleRed}" />
+
+    <!--  Ribbon colors  -->
+    <Color x:Key="QzUI.Color.Ribbon.ActiveTabFont">#FFFFFFFF</Color>
+    <Color x:Key="QzUI.Color.Ribbon.InactiveTabFont">#FF999999</Color>
+    <Color x:Key="QzUI.Color.Ribbon.GroupFont">#FFFFFFFF</Color>
+    <Color x:Key="QzUI.Color.Ribbon.Tool.EnabledForegroundTextFillKey">#FFFFFFFF</Color>
+    <Color x:Key="QzUI.Color.Ribbon.Tool.DisabledForegroundTextFillKey">#FFA1A7AF</Color>
+
+    <!--  ===================================================================  -->
+    <!--  Success/Warning/Error Notification Colors  -->
+    <!--  ===================================================================  -->
+
+    <!--  Validation Colors  -->
+    <Color x:Key="QzUI.Color.Error">#E50000</Color>
+    <Color x:Key="QzUI.Color.ErrorLight">#FFEEEE</Color>
+
+    <!--  Validation Brushes  -->
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.Error"
+                     Color="{StaticResource QzUI.Color.Error}" />
+    <SolidColorBrush x:Key="QzUI.SolidColorBrush.ErrorLight"
+                     Color="{StaticResource QzUI.Color.ErrorLight}" />
+
+    <!--  ===================================================================  -->
+    <!--  Button Resources  -->
+    <!--  ===================================================================  -->
+
+    <SolidColorBrush x:Key="QzUI.Button.ForegroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.Button.BackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUIPaleBlue}" />
+    <SolidColorBrush x:Key="QzUI.Button.BorderBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUIShade}" />
+    <SolidColorBrush x:Key="QzUI.Button.SecondaryBackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.NavyExtraLight}" />
+
+    <!--  ===================================================================  -->
+    <!--  ToggleButton Resources  -->
+    <!--  ===================================================================  -->
+
+    <SolidColorBrush x:Key="QzUI.ToggleButton.ForegroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Midnight}" />
+    <SolidColorBrush x:Key="QzUI.ToggleButton.BackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUIPaleBlueOnBlue}" />
+    <SolidColorBrush x:Key="QzUI.ToggleButton.HoverBackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUISoftBlueOnBlue}" />
+    <SolidColorBrush x:Key="QzUI.ToggleButton.DisabledBackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.PaleGrey}" />
+    <SolidColorBrush x:Key="QzUI.ToggleButton.DisabledForegroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.DarkGrey}" />
+    <SolidColorBrush x:Key="QzUI.ToggleButton.DisabledCheckedBackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.LuminousBlue}" />
+    <SolidColorBrush x:Key="QzUI.ToggleButton.CheckedBackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUIMediumBlueOnBlue}" />
+    <SolidColorBrush x:Key="QzUI.ToggleButton.CheckedBorderBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUIBlue}" />
+    <SolidColorBrush x:Key="QzUI.ToggleButton.BorderBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.MediumGrey}" />
+    <SolidColorBrush x:Key="QzUI.ToggleButton.DisabledBorderBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.MediumGrey}" />
+    <SolidColorBrush x:Key="QzUI.ToggleButton.MouseDownBorderBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUIBlue}" />
+    <SolidColorBrush x:Key="QzUI.ToggleButton.MouseDownBackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUIMediumBlueOnBlue}" />
+
+    <!--  ===================================================================  -->
+    <!--  RadioButton Resources  -->
+    <!--  ===================================================================  -->
+
+    <SolidColorBrush x:Key="QzUI.RadioButton.ForegroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.RadioButton.BackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.RadioButton.HoverBackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUISoftBlue}" />
+    <SolidColorBrush x:Key="QzUI.RadioButton.DisabledBackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.SoftGrey}" />
+    <SolidColorBrush x:Key="QzUI.RadioButton.DisabledForegroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.MediumGrey}" />
+    <SolidColorBrush x:Key="QzUI.RadioButton.CheckedFillBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUIBlue}" />
+    <SolidColorBrush x:Key="QzUI.RadioButton.DisabledCheckedFillBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.MediumGrey}" />
+    <SolidColorBrush x:Key="QzUI.RadioButton.BorderBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.RadioButton.DisabledBorderBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Grey}" />
+
+    <!--  ===================================================================  -->
+    <!--  CheckBox Resources  -->
+    <!--  ===================================================================  -->
+
+    <SolidColorBrush x:Key="QzUI.CheckBox.ForegroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.CheckBox.BackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.CheckBox.HoverBackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUISoftBlue}" />
+    <SolidColorBrush x:Key="QzUI.CheckBox.DisabledBackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.SoftGrey}" />
+    <SolidColorBrush x:Key="QzUI.CheckBox.DisabledForegroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.MediumGrey}" />
+    <SolidColorBrush x:Key="QzUI.CheckBox.CheckedFillBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUIBlue}" />
+    <SolidColorBrush x:Key="QzUI.CheckBox.DisabledCheckedFillBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.MediumGrey}" />
+    <SolidColorBrush x:Key="QzUI.CheckBox.BorderBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.CheckBox.DisabledBorderBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Grey}" />
+
+    <!--  ===================================================================  -->
+    <!--  TextBox Resources  -->
+    <!--  ===================================================================  -->
+
+    <SolidColorBrush x:Key="QzUI.TextBox.BackgroundBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.TextBox.BorderBrush"
+                     Color="{StaticResource QzUI.Color.Grey}" />
+    <SolidColorBrush x:Key="QzUI.TextBox.HoverBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.TextBox.HoverBorderBrush"
+                     Color="{StaticResource QzUI.Color.QzUIMediumBlue}" />
+    <SolidColorBrush x:Key="QzUI.TextBox.FocusedBrush"
+                     Color="{StaticResource QzUI.Color.QzUIShade}" />
+    <SolidColorBrush x:Key="QzUI.TextBox.ReadOnlyBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.TextBox.ReadOnlyBorderBrush"
+                     Color="{StaticResource QzUI.Color.Grey}" />
+    <SolidColorBrush x:Key="QzUI.TextBox.LightForegroundBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.TextBox.ForegroundBrush"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.TextBox.DisabledBorderBrush"
+                     Color="{StaticResource QzUI.Color.Grey}" />
+    <SolidColorBrush x:Key="QzUI.TextBox.DisabledBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.TextBox.DisabledForegroundBrush"
+                     Color="{StaticResource QzUI.Color.MediumGrey}" />
+
+    <!--  ===================================================================  -->
+    <!--  TextBlock Resources  -->
+    <!--  ===================================================================  -->
+
+    <SolidColorBrush x:Key="QzUI.TextBlock.ForegroundBrush"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+
+    <!--  ===================================================================  -->
+    <!--  ComboBox Resources  -->
+    <!--  ===================================================================  -->
+
+    <SolidColorBrush x:Key="QzUI.ComboBox.ForegroundBrush"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.ComboBox.DisabledForegroundBrush"
+                     Color="{StaticResource QzUI.Color.MediumGrey}" />
+    <SolidColorBrush x:Key="QzUI.ComboBox.BackgroundBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.ComboBox.BorderBrush"
+                     Color="{StaticResource QzUI.Color.Grey}" />
+    <SolidColorBrush x:Key="QzUI.ComboBox.ReadOnlyBorderBrush"
+                     Color="{StaticResource QzUI.Color.Grey}" />
+    <SolidColorBrush x:Key="QzUI.ComboBox.ReadOnlyBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.ComboBox.HoverBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.ComboBox.HoverBorderBrush"
+                     Color="{StaticResource QzUI.Color.QzUISoftBlue}" />
+    <SolidColorBrush x:Key="QzUI.ComboBox.FocusedBorderBrush"
+                     Color="{StaticResource QzUI.Color.Grey}" />
+    <SolidColorBrush x:Key="QzUI.ComboBox.PopupBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.ComboBox.PopupBorderBrush"
+                     Color="{StaticResource QzUI.Color.Grey}" />
+    <SolidColorBrush x:Key="QzUI.ComboBox.DisabledBorderBrush"
+                     Color="{StaticResource QzUI.Color.Grey}" />
+    <SolidColorBrush x:Key="QzUI.ComboBox.DisabledBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+
+    <!--  ComboBoxToggleButton Brushes  -->
+    <SolidColorBrush x:Key="QzUI.ComboBoxToggleButton.HoverBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.QzUIPaleBlue}" />
+    <SolidColorBrush x:Key="QzUI.ComboBoxToggleButton.HoverBorderBrush"
+                     Color="{StaticResource QzUI.Color.QzUISoftBlue}" />
+    <SolidColorBrush x:Key="QzUI.ComboBoxToggleButton.PressedBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.QzUISoftBlue}" />
+    <SolidColorBrush x:Key="QzUI.ComboBoxToggleButton.BackgroundBrush"
+                     Color="{StaticResource QzUI.Color.Transparent}" />
+    <SolidColorBrush x:Key="QzUI.ComboBoxToggleButton.DisabledBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.ComboBoxToggleButton.DisabledBorderBrush"
+                     Color="{StaticResource QzUI.Color.Grey}" />
+
+    <!--  ComboBoxItem Brushes  -->
+    <SolidColorBrush x:Key="QzUI.ComboBoxItem.HoverBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.QzUIPaleBlue}" />
+    <SolidColorBrush x:Key="QzUI.ComboBoxItem.PressedBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.QzUIMediumBlue}" />
+    <SolidColorBrush x:Key="QzUI.ComboBoxItem.FocusedBorderBrush"
+                     Color="{StaticResource QzUI.Color.QzUIMediumBlue}" />
+
+    <!--  ===================================================================  -->
+    <!--  ListBox Resources  -->
+    <!--  ===================================================================  -->
+
+    <SolidColorBrush x:Key="QzUI.ListBox.ForegroundBrush"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.ListBox.BackgroundBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.ListBox.BorderBrush"
+                     Color="{StaticResource QzUI.Color.Grey}" />
+    <SolidColorBrush x:Key="QzUI.ListBox.LightForegroundBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.ListBoxItem.BackgroundBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.ListBoxItem.HoverBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.QzUIPaleBlue}" />
+    <SolidColorBrush x:Key="QzUI.ListBoxItem.SelectedBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.QzUIMediumBlue}" />
+    <SolidColorBrush x:Key="QzUI.ListBoxItem.FocusedBorderBrush"
+                     Color="{StaticResource QzUI.Color.QzUIBlue}" />
+
+    <!--  ===================================================================  -->
+    <!--  ListView Resources  -->
+    <!--  ===================================================================  -->
+
+    <SolidColorBrush x:Key="QzUI.ListView.ForegroundBrush"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.ListView.BackgroundBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.ListView.BorderBrush"
+                     Color="{StaticResource QzUI.Color.Grey}" />
+    <SolidColorBrush x:Key="QzUI.ListView.LightForegroundBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.ListViewItem.BackgroundBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.ListViewItem.HoverBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.QzUIPaleBlue}" />
+    <SolidColorBrush x:Key="QzUI.ListViewItem.SelectedBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.QzUIMediumBlue}" />
+    <SolidColorBrush x:Key="QzUI.ListViewItem.FocusedBorderBrush"
+                     Color="{StaticResource QzUI.Color.QzUIBlue}" />
+
+    <!--  ===================================================================  -->
+    <!--  GroupBox Resources  -->
+    <!--  ===================================================================  -->
+
+    <SolidColorBrush x:Key="QzUI.GroupBox.ForegroundBrush"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.GroupBox.BorderBrush"
+                     Color="{StaticResource QzUI.Color.Grey}" />
+
+    <!--  ===================================================================  -->
+    <!--  TabItem/TabControl Resources  -->
+    <!--  ===================================================================  -->
+
+    <SolidColorBrush x:Key="QzUI.TabItem.HeaderSelectedBorderBrush"
+                     Color="{StaticResource QzUI.Color.MediumGrey}" />
+    <SolidColorBrush x:Key="QzUI.TabItem.HeaderMouseOverForegroundBrush"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.TabItem.HeaderSelectedForegroundBrush"
+                     Color="{StaticResource QzUI.Color.Midnight}" />
+    <SolidColorBrush x:Key="QzUI.TabItem.HeaderDisabledForegroundBrush"
+                     Color="{StaticResource QzUI.Color.MediumGrey}" />
+    <SolidColorBrush x:Key="QzUI.TabItem.HeaderNormalForegroundBrush"
+                     Color="{StaticResource QzUI.Color.Midnight}" />
+    <SolidColorBrush x:Key="QzUI.TabItem.HeaderBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.TabControl.BackgroundBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+
+    <!--  ===================================================================  -->
+    <!--  TreeView Resources  -->
+    <!--  ===================================================================  -->
+
+    <SolidColorBrush x:Key="QzUI.TreeView.ForegroundBrush"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.TreeView.DisabledForegroundBrush"
+                     Color="{StaticResource QzUI.Color.MediumGrey}" />
+    <SolidColorBrush x:Key="QzUI.TreeView.DisabledBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.Grey}" />
+    <SolidColorBrush x:Key="QzUI.TreeView.BackgroundBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.TreeView.BorderBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.TreeViewItem.HoverForegroundBrush"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.TreeViewItem.HoverBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.QzUIPaleBlue}" />
+    <SolidColorBrush x:Key="QzUI.TreeViewItem.SelectedBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.QzUIMediumBlue}" />
+    <SolidColorBrush x:Key="QzUI.TreeViewItem.SelectedForegroundBrush"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <Thickness x:Key="QzUI.TreeView.Margin">1</Thickness>
+
+    <!--  ===================================================================  -->
+    <!--  Toolbar Resources  -->
+    <!--  ===================================================================  -->
+
+    <SolidColorBrush x:Key="QzUI.ToolbarToggleButton.ForegroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.ToolbarToggleButton.BackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.ToolbarToggleButton.BorderBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Transparent}" />
+    <SolidColorBrush x:Key="QzUI.ToolbarToggleButton.HoverBackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUIPaleBlue}" />
+    <SolidColorBrush x:Key="QzUI.ToolbarToggleButton.DisabledBackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.SoftGrey}" />
+    <SolidColorBrush x:Key="QzUI.ToolbarToggleButton.CheckedBackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUISoftBlue}" />
+    <SolidColorBrush x:Key="QzUI.ToolbarToggleButton.PressedBackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUISoftBlue}" />
+    <SolidColorBrush x:Key="QzUI.Toolbar.OverflowPopup.BackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.Toolbar.OverflowPopup.BorderBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.Toolbar.ToolBarTray.BackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.White}" />
+
+    <!--  ===================================================================  -->
+    <!--  StatusBar Resources  -->
+    <!--  ===================================================================  -->
+
+    <SolidColorBrush x:Key="QzUI.StatusBar.BackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.LuminousBlue}" />
+    <SolidColorBrush x:Key="QzUI.StatusBar.BorderBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.LuminousBlue}" />
+    <SolidColorBrush x:Key="QzUI.StatusBar.ForegroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Midnight}" />
+
+    <!--  ===================================================================  -->
+    <!--  Expander Resources  -->
+    <!--  ===================================================================  -->
+
+    <SolidColorBrush x:Key="QzUI.Expander.ToggleButton.BackgroundBrush"
+                     Color="{StaticResource QzUI.Color.Transparent}" />
+    <SolidColorBrush x:Key="QzUI.Expander.ToggleButton.BorderBrush"
+                     Color="{StaticResource QzUI.Color.Transparent}" />
+    <SolidColorBrush x:Key="QzUI.Expander.ToggleButton.HoverBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.QzUISoftBlue}" />
+    <SolidColorBrush x:Key="QzUI.Expander.ToggleButton.HoverBorderBrush"
+                     Color="{StaticResource QzUI.Color.QzUISoftBlue}" />
+    <SolidColorBrush x:Key="QzUI.Expander.ToggleButton.PressedBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.QzUIMediumBlue}" />
+    <SolidColorBrush x:Key="QzUI.Expander.ToggleButton.PressedBorderBrush"
+                     Color="{StaticResource QzUI.Color.QzUIMediumBlue}" />
+    <SolidColorBrush x:Key="QzUI.Expander.DisabledForegroundBrush"
+                     Color="{StaticResource QzUI.Color.MediumGrey}" />
+    <SolidColorBrush x:Key="QzUI.Expander.ForegroundBrush"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.Expander.BackgroundBrush"
+                     Color="{StaticResource QzUI.Color.Transparent}" />
+    <SolidColorBrush x:Key="QzUI.Expander.Arrow.OutlineBrush"
+                     Color="{StaticResource QzUI.Color.Midnight}" />
+    <SolidColorBrush x:Key="QzUI.Expander.Arrow.CheckedFillBrush"
+                     Color="{StaticResource QzUI.Color.Midnight}" />
+    <SolidColorBrush x:Key="QzUI.Expander.Arrow.FillBrush"
+                     Color="{StaticResource QzUI.Color.Transparent}" />
+    <SolidColorBrush x:Key="QzUI.Expander.Arrow.DisabledOutlineBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.MediumGrey}" />
+    <SolidColorBrush x:Key="QzUI.Expander.Arrow.DisabledCheckedFillBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.MediumGrey}" />
+    <SolidColorBrush x:Key="QzUI.Expander.Arrow.DisabledFillBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.SoftGrey}" />
+
+    <!--  ===================================================================  -->
+    <!--  Tree Resources  -->
+    <!--  ===================================================================  -->
+
+    <SolidColorBrush x:Key="QzUI.Tree.BackgroudBrush"
+                     Color="{StaticResource QzUI.Color.Transparent}" />
+    <SolidColorBrush x:Key="QzUI.TreeItem.BackgroundBrush"
+                     Color="{StaticResource QzUI.Color.Transparent}" />
+    <SolidColorBrush x:Key="QzUI.TreeItem.DetailsBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.Transparent}" />
+    <SolidColorBrush x:Key="QzUI.TreeItem.GridLinesBrush"
+                     Color="{StaticResource QzUI.Color.Transparent}" />
+    <SolidColorBrush x:Key="QzUI.TreeItem.ForegroundBrush"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.TreeItem.DetailsForegroundBrush"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.TreeItem.SelectionBrush"
+                     Color="{StaticResource QzUI.Color.QzUIPaleBlueOnBlue}" />
+    <SolidColorBrush x:Key="QzUI.TreeItem.FocusBrush"
+                     Color="{StaticResource QzUI.Color.QzUISoftBlueOnBlue}" />
+
+    <!--  ===================================================================  -->
+    <!--  DataGrid Resources  -->
+    <!--  ===================================================================  -->
+
+    <SolidColorBrush x:Key="QzUI.DataGridControlBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.DataGridControlForegroundBrush"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.DataGridControlBorderBrush"
+                     Color="{StaticResource QzUI.Color.Grey}" />
+    <SolidColorBrush x:Key="QzUI.DataGridControlSelectedForegroundBrush"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.DataGridGridLineBrush"
+                     Color="{StaticResource QzUI.Color.Grey}" />
+    <SolidColorBrush x:Key="QzUI.DataGridAlternateRowBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.DataGridCellAreaBackgroundHover"
+                     Color="{StaticResource QzUI.Color.QzUISoftBlueOnBlue}" />
+    <SolidColorBrush x:Key="QzUI.DataGridCellAreaBackgroundActive"
+                     Color="{StaticResource QzUI.Color.QzUIPaleBlueOnBlue}" />
+    <SolidColorBrush x:Key="QzUI.DataGridHeaderBackgroundBrush"
+                     Color="#FFE1E3E5" />
+    <SolidColorBrush x:Key="QzUI.DataGridHeaderForegroundBrush"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.DataGridHeaderBorderBrush"
+                     Color="{StaticResource QzUI.Color.MediumGrey}" />
+    <SolidColorBrush x:Key="QzUI.DataGridHeaderMouseOverBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.GrayExtraPale}" />
+    <SolidColorBrush x:Key="QzUI.DataGridHeaderMouseOverBorderBrush"
+                     Color="{StaticResource QzUI.Color.MediumGrey}" />
+    <SolidColorBrush x:Key="QzUI.DataGridHeaderSortedBorderBrush"
+                     Color="{StaticResource QzUI.Color.MediumGrey}" />
+    <SolidColorBrush x:Key="QzUI.DataGridHeaderSortedBackgroundBrush"
+                     Color="{StaticResource QzUI.Color.GrayExtraPale}" />
+    <SolidColorBrush x:Key="QzUI.DataGridSelectionBrush"
+                     Color="#FFCDE5F3" />
+
+    <!--  ===================================================================  -->
+    <!--  ToolTip Resources  -->
+    <!--  ===================================================================  -->
+
+    <SolidColorBrush x:Key="QzUI.ToolTip.Foreground"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.ToolTip.Background"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.ToolTip.BorderBrush"
+                     Color="{StaticResource QzUI.Color.Grey}" />
+    <SolidColorBrush x:Key="QzUI.ErrorToolTip.Foreground"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.ErrorToolTip.Background"
+                     Color="{StaticResource QzUI.Color.StatusRed}" />
+    <SolidColorBrush x:Key="QzUI.ErrorToolTip.BorderBrush"
+                     Color="{StaticResource QzUI.Color.White}" />
+
+    <!--  ===================================================================  -->
+    <!--  Validation Resources  -->
+    <!--  ===================================================================  -->
+
+    <SolidColorBrush x:Key="QzUI.ValidationToolTip.TemplateShadowBrush"
+                     Color="#19000000" />
+    <SolidColorBrush x:Key="QzUI.Validation.ErrorElement"
+                     Color="{StaticResource QzUI.Color.StatusRed}" />
+    <SolidColorBrush x:Key="QzUI.Validation.ErrorElementFill"
+                     Opacity="0.15"
+                     Color="{StaticResource QzUI.Color.StatusRed}" />
+
+    <!--  ===================================================================  -->
+    <!--  Dialog Resources  -->
+    <!--  ===================================================================  -->
+
+    <SolidColorBrush x:Key="QzUI.Dialog.ForegroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Midnight}" />
+    <SolidColorBrush x:Key="QzUI.Dialog.BackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.Dialog.BorderBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Grey}" />
+
+    <!--  ===================================================================  -->
+    <!--  ScrollViewer Resources  -->
+    <!--  ===================================================================  -->
+    <SolidColorBrush x:Key="QzUI.ScrollViewer.BackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Transparent}" />
+    <SolidColorBrush x:Key="QzUI.ScrollBar.BackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.FogBlue}" />
+    <SolidColorBrush x:Key="QzUI.ScrollViewerThumb.BackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Grey}" />
+    <SolidColorBrush x:Key="QzUI.ScrollViewerThumb.HoverBackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.MediumGrey}" />
+    <SolidColorBrush x:Key="QzUI.ScrollViewerThumb.PressedBackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.MediumGrey}" />
+    <SolidColorBrush x:Key="QzUI.ScrollViewerButton.BackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Transparent}" />
+    <SolidColorBrush x:Key="QzUI.ScrollViewerButton.BorderBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.Transparent}" />
+    <SolidColorBrush x:Key="QzUI.ScrollViewerButton.ForegroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.ScrollViewerButton.HoverForegroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUIShade}" />
+    <SolidColorBrush x:Key="QzUI.ScrollViewerButton.PressedForegroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUIShade}" />
+
+    <!--  ===================================================================  -->
+    <!--  ColorPicker Resources  -->
+    <!--  ===================================================================  -->
+
+    <Color x:Key="QzUI.Color.ColorPicker.Background">#FF2B2B2B</Color>
+    <Color x:Key="QzUI.Color.ColorPicker.InputBackground">#FF3C3C3C</Color>
+    <Color x:Key="QzUI.Color.ColorPicker.InputBorder">#FF555555</Color>
+    <Color x:Key="QzUI.Color.ColorPicker.HoverBorder">#FF888888</Color>
+    <Color x:Key="QzUI.Color.ColorPicker.SelectedItemBackground">#FF4A6FA5</Color>
+
+    <SolidColorBrush x:Key="QzUI.ColorPicker.BackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.ColorPicker.Background}" />
+    <SolidColorBrush x:Key="QzUI.ColorPicker.InputBackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.ColorPicker.InputBackground}" />
+    <SolidColorBrush x:Key="QzUI.ColorPicker.InputBorderBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.ColorPicker.InputBorder}" />
+    <SolidColorBrush x:Key="QzUI.ColorPicker.ForegroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.ColorPicker.SelectorStrokeBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.White}" />
+    <SolidColorBrush x:Key="QzUI.ColorPicker.HoverBorderBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.ColorPicker.HoverBorder}" />
+    <SolidColorBrush x:Key="QzUI.ColorPicker.SelectedItemBackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.ColorPicker.SelectedItemBackground}" />
+
+    <!--  ===================================================================  -->
+    <!--  Gradient Brushes  -->
+    <!--  ===================================================================  -->
+
+    <LinearGradientBrush x:Key="QzUI.LinearGradientBrush.Black"
+                         wpfOptions:Freeze="True"
+                         StartPoint="0.5,0"
+                         EndPoint="0.5,1">
+        <GradientStop Offset="0"
+                      Color="{StaticResource QzUI.Color.MediumGrey}" />
+        <GradientStop Offset="0.47"
+                      Color="{StaticResource QzUI.Color.DarkGrey}" />
+        <GradientStop Offset="0.48"
+                      Color="{StaticResource QzUI.Color.DarkNavy}" />
+        <GradientStop Offset="1"
+                      Color="{StaticResource QzUI.Color.Midnight}" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="QzUI.LinearGradientBrush.DisabledGray"
+                         wpfOptions:Freeze="True"
+                         StartPoint="0.5,0"
+                         EndPoint="0.5,1">
+        <GradientStop Offset="0"
+                      Color="{StaticResource QzUI.Color.MediumGrey}" />
+        <GradientStop Offset="1"
+                      Color="{StaticResource QzUI.Color.DarkGrey}" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="QzUI.LinearGradientBrush.BlueGradient"
+                         wpfOptions:Freeze="True"
+                         StartPoint="0.5,0"
+                         EndPoint="0.5,1">
+        <GradientStop Offset="0"
+                      Color="{StaticResource QzUI.Color.QzUIBlue}" />
+        <GradientStop Offset="1"
+                      Color="{StaticResource QzUI.Color.QzUIDark}" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="QzUI.LinearGradientBrush.BlueInverseGradient"
+                         wpfOptions:Freeze="True"
+                         StartPoint="0.5,0"
+                         EndPoint="0.5,1">
+        <GradientStop Offset="0"
+                      Color="{StaticResource QzUI.Color.QzUIDark}" />
+        <GradientStop Offset="1"
+                      Color="{StaticResource QzUI.Color.QzUIBlue}" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="QzUI.LinearGradientBrush.Blue"
+                         wpfOptions:Freeze="True"
+                         StartPoint="0.5,0"
+                         EndPoint="0.5,1">
+        <GradientStop Offset="0"
+                      Color="{StaticResource QzUI.Color.QzUIPaleBlue}" />
+        <GradientStop Offset="0.47"
+                      Color="{StaticResource QzUI.Color.QzUIBlue}" />
+        <GradientStop Offset="0.48"
+                      Color="{StaticResource QzUI.Color.QzUIBlue}" />
+        <GradientStop Offset="1"
+                      Color="{StaticResource QzUI.Color.QzUIDark}" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="QzUI.LinearGradientBrush.BlueInverse"
+                         wpfOptions:Freeze="True"
+                         StartPoint="0.5,0"
+                         EndPoint="0.5,1">
+        <GradientStop Offset="0"
+                      Color="{StaticResource QzUI.Color.QzUIDark}" />
+        <GradientStop Offset="0.47"
+                      Color="{StaticResource QzUI.Color.QzUIBlue}" />
+        <GradientStop Offset="0.48"
+                      Color="{StaticResource QzUI.Color.QzUIBlue}" />
+        <GradientStop Offset="1"
+                      Color="{StaticResource QzUI.Color.QzUIPaleBlue}" />
+    </LinearGradientBrush>
+
+    <!--  ===================================================================  -->
+    <!--  WorkflowNavigator Resources  -->
+    <!--  ===================================================================  -->
+
+    <SolidColorBrush x:Key="QzUI.WorkflowNavigator.CompletedBackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.WorkflowNavigator.CompletedBorderBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.DarkNavy}" />
+    <SolidColorBrush x:Key="QzUI.WorkflowNavigator.CompletedForegroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.White}" />
+
+    <SolidColorBrush x:Key="QzUI.WorkflowNavigator.CurrentBackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUIBlue}" />
+    <SolidColorBrush x:Key="QzUI.WorkflowNavigator.CurrentBorderBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUIBlue}" />
+    <SolidColorBrush x:Key="QzUI.WorkflowNavigator.CurrentForegroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.White}" />
+
+    <SolidColorBrush x:Key="QzUI.WorkflowNavigator.FutureBackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.PaleGrey}" />
+    <SolidColorBrush x:Key="QzUI.WorkflowNavigator.FutureBorderBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.MediumGrey}" />
+    <SolidColorBrush x:Key="QzUI.WorkflowNavigator.FutureForegroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.MediumGrey}" />
+
+    <SolidColorBrush x:Key="QzUI.WorkflowNavigator.HoverBackgroundBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUISoftBlue}" />
+    <SolidColorBrush x:Key="QzUI.WorkflowNavigator.HoverBorderBrush"
+                     wpfOptions:Freeze="True"
+                     Color="{StaticResource QzUI.Color.QzUIMediumBlue}" />
+
+    <DataTemplate x:Key="Icon_Time">
+        <Canvas Width="13.0"
+                Height="13.0"
+                UseLayoutRounding="False">
+            <Canvas.Clip>
+                <RectangleGeometry Rect="0.0,0.0,13.0,13.0" />
+            </Canvas.Clip>
+            <Canvas RenderTransform="1.0,0.0,0.0,1.0,-2.0,-5.0"
+                    UseLayoutRounding="False">
+                <Path Fill="#ff000000">
+                    <Path.Data>
+                        <PathGeometry Figures="m 8 12 h 4 V 11 H 9 V 7 H 8 Z"
+                                      FillRule="Nonzero" />
+                    </Path.Data>
+                </Path>
+                <Path Fill="#ff000000">
+                    <Path.Data>
+                        <PathGeometry Figures="M 8.5 5 C 4.9 5 2 7.9 2 11.5 C 2 15.1 4.9 18 8.5 18 C 12.1 18 15 15.1 15 11.5 C 15 7.9 12.1 5 8.5 5 Z m 0 12 C 5.5 17 3 14.5 3 11.5 C 3 8.5 5.5 6 8.5 6 c 3 0 5.5 2.5 5.5 5.5 c 0 3 -2.5 5.5 -5.5 5.5 z"
+                                      FillRule="Nonzero" />
+                    </Path.Data>
+                </Path>
+            </Canvas>
+        </Canvas>
+    </DataTemplate>
+
+    <DataTemplate x:Key="Icon_Date">
+        <Canvas Width="13.0"
+                Height="13.0"
+                UseLayoutRounding="False">
+            <Canvas.Clip>
+                <RectangleGeometry Rect="0.0,0.0,13.0,13.0" />
+            </Canvas.Clip>
+            <Canvas RenderTransform="1.0,0.0,0.0,1.0,-2.0,-5.0"
+                    UseLayoutRounding="False">
+                <Path Fill="#ff000000">
+                    <Path.Data>
+                        <PathGeometry Figures="m 8 12 h 4 V 11 H 9 V 7 H 8 Z"
+                                      FillRule="Nonzero" />
+                    </Path.Data>
+                </Path>
+                <Path Fill="#ff000000">
+                    <Path.Data>
+                        <PathGeometry Figures="M 8.5 5 C 4.9 5 2 7.9 2 11.5 C 2 15.1 4.9 18 8.5 18 C 12.1 18 15 15.1 15 11.5 C 15 7.9 12.1 5 8.5 5 Z m 0 12 C 5.5 17 3 14.5 3 11.5 C 3 8.5 5.5 6 8.5 6 c 3 0 5.5 2.5 5.5 5.5 c 0 3 -2.5 5.5 -5.5 5.5 z"
+                                      FillRule="Nonzero" />
+                    </Path.Data>
+                </Path>
+            </Canvas>
+        </Canvas>
+    </DataTemplate>
+
+</ResourceDictionary>

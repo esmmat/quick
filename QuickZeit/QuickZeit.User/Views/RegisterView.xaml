@@ -1,0 +1,219 @@
+<UserControl x:Class="QuickZeit.User.Views.RegisterView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:qz="clr-namespace:QzUI;assembly=QzUI"
+             xmlns:icons="clr-namespace:QzUI.Common;assembly=QzUI">
+
+    <UserControl.Resources>
+        <Style x:Key="modernInput" TargetType="Control">
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Background" Value="#F8F9FE"/>
+            <Setter Property="BorderBrush" Value="#E1E1E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="modernComboBox" TargetType="ComboBox" BasedOn="{StaticResource modernInput}">
+            <!-- Style für die ComboBoxItems in der Dropdown-Liste -->
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="ComboBoxItem">
+                        <Setter Property="Height" Value="45"/>
+                        <Setter Property="Padding" Value="15,0"/>
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ComboBoxItem">
+                                    <Border Background="{TemplateBinding Background}"
+                            Height="{TemplateBinding Height}">
+                                        <ContentPresenter VerticalAlignment="Center"
+                                        Margin="{TemplateBinding Padding}"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="#F0F0F5"/>
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter Property="Background" Value="#E8E4FF"/>
+                                            <Setter Property="Foreground" Value="#2E3192"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+
+            <!-- Haupttemplate für die ComboBox -->
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <Border x:Name="MainBorder"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="22.5">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="45"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Ausgewählter Text -->
+                                    <ContentPresenter Grid.Column="0"
+                                    x:Name="ContentSite"
+                                    Content="{TemplateBinding SelectionBoxItem}"
+                                    ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                    VerticalAlignment="Center"
+                                    Margin="15,0,0,0"/>
+
+                                    <!-- Pfeil-Icon -->
+                                    <Border Grid.Column="1" 
+                            Width="45" 
+                            Height="45">
+                                        <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_ChevronDown}"
+                                                          Width="20" Height="20"
+                                                          HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                          Foreground="#2E3192"/>
+                                    </Border>
+
+                                    <!-- Unsichtbarer Button für Dropdown -->
+                                    <ToggleButton Grid.ColumnSpan="2"
+                                Background="Transparent"
+                                BorderBrush="Transparent"
+                                Focusable="False"
+                                IsChecked="{Binding Path=IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                        <ToggleButton.Template>
+                                            <ControlTemplate TargetType="ToggleButton">
+                                                <Border Background="Transparent"/>
+                                            </ControlTemplate>
+                                        </ToggleButton.Template>
+                                    </ToggleButton>
+                                </Grid>
+                            </Border>
+
+                            <!-- Dropdown Popup -->
+                            <Popup x:Name="PART_Popup"
+                   AllowsTransparency="True"
+                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                   Placement="Bottom"
+                   PopupAnimation="Slide"
+                   MinWidth="{Binding ActualWidth, ElementName=MainBorder}">
+                                <Border Background="White"
+                        BorderBrush="#E1E1E1"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Margin="0,5,0,0">
+                                    <ScrollViewer MaxHeight="250" 
+                                VerticalScrollBarVisibility="Auto">
+                                        <StackPanel IsItemsHost="True"
+                                  KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="BorderBrush" Value="#2E3192"/>
+                            </Trigger>
+                            <Trigger Property="IsDropDownOpen" Value="True">
+                                <Setter Property="BorderBrush" Value="#2E3192"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    
+    <!-- Registrierungsformular -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Width="320" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,20,0,20">
+            <TextBlock Text="{Binding Title}" 
+                     FontSize="28" 
+                     FontWeight="Bold"
+                     Foreground="#1A1A1A"
+                     HorizontalAlignment="Center" 
+                     Margin="0 0 0 30"/>
+
+            <!-- Name -->
+            <TextBlock Text="Name" Margin="0 0 0 5"/>
+            <TextBox Name="txtName"
+                    Height="40" 
+                    FontSize="17"
+                    VerticalContentAlignment="Center"
+                    Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                    Margin="0 0 0 15"/>
+
+            <!-- E-Mail -->
+            <TextBlock Text="E-Mail" Margin="0 0 0 5"/>
+            <TextBox Name="txtEmail"
+                    Height="40" 
+                    FontSize="17"
+                    VerticalContentAlignment="Center"
+                     IsEnabled="{Binding IsEmailEnabled, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                    Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}"
+                    Margin="0 0 0 15"/>
+
+            <!-- Position -->
+            <TextBlock Text="Position" Margin="0 0 0 5"/>
+            <TextBox Name="txtPosition"
+                    Height="40" 
+                    FontSize="17"
+                    VerticalContentAlignment="Center"
+                    Text="{Binding Position, UpdateSourceTrigger=PropertyChanged}"
+                    Margin="0 0 0 15"/>
+
+            <!-- Passwort -->
+            <TextBlock Text="Passwort" Margin="0 0 0 5" Visibility="{Binding EditVisibility}"/>
+            <PasswordBox Name="txtPassword" 
+                       Height="40" 
+                       FontSize="17"
+                       VerticalContentAlignment="Center"
+                         Visibility="{Binding EditVisibility}"
+                       Margin="0 0 0 15"/>
+
+            <ComboBox Style="{StaticResource modernComboBox}"
+                ItemsSource="{Binding Projects}"
+                SelectedItem="{Binding SelectedProject, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Name}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <!-- Fehlermeldung -->
+            <TextBlock Text="{Binding ErrorMessage}"
+                     Foreground="Red"
+                     TextWrapping="Wrap"
+                     Margin="0 0 0 10"/>
+
+            <!-- Registrieren-Button -->
+            <Button Content="REGISTRIEREN" 
+                    Height="40" 
+                    Background="#2E3192" 
+                    Foreground="White"
+                    FontSize="16" 
+                    FontWeight="SemiBold"
+                    Cursor="Hand"
+                    Visibility="{Binding EditVisibility}"
+                    Command="{Binding RegisterCommand}"
+                    CommandParameter="{Binding ElementName=txtPassword}"/>
+
+            <!-- Edit-Button -->
+            <Button Content="Edit" 
+                Height="40" 
+                Background="#2E3192" 
+                Foreground="White"
+                FontSize="16" 
+                FontWeight="SemiBold"
+                Cursor="Hand"
+                    Visibility="{Binding RegisterVisibility}"
+                Command="{Binding EditCommand}"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

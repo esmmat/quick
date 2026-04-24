@@ -1,0 +1,463 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="BusyIndicator_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="BusyIndicator_Completed" xml:space="preserve">
+    <value>{0:F0}%
+Completed</value>
+  </data>
+  <data name="BusyIndicator_Interrupted" xml:space="preserve">
+    <value>Interrupted ...</value>
+  </data>
+  <data name="BusyIndicator_Wait" xml:space="preserve">
+    <value>Please wait ...</value>
+  </data>
+  <data name="ComboBox_EnterValue" xml:space="preserve">
+    <value>Enter a value</value>
+    <comment>Editable ComboBox placeholder text</comment>
+  </data>
+  <data name="ComboBox_Select" xml:space="preserve">
+    <value>--Select--</value>
+    <comment>ComboBox default selection text</comment>
+  </data>
+  <data name="ComboBox_SelectValue" xml:space="preserve">
+    <value>Select a value</value>
+    <comment>ComboBox placeholder text</comment>
+  </data>
+  <data name="ComboBox_ValidationError" xml:space="preserve">
+    <value>Validation Error</value>
+  </data>
+  <data name="ComboBox_ValueRequired" xml:space="preserve">
+    <value>Empty value not allowed</value>
+  </data>
+  <data name="Common_Add" xml:space="preserve">
+    <value>Add</value>
+    <comment>Add button text</comment>
+  </data>
+  <data name="Common_Apply" xml:space="preserve">
+    <value>Apply</value>
+    <comment>Apply button text</comment>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+    <comment>Cancel button text</comment>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Close</value>
+    <comment>Close button text</comment>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Delete</value>
+    <comment>Delete button text</comment>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Edit</value>
+    <comment>Edit button text</comment>
+  </data>
+  <data name="Common_Error" xml:space="preserve">
+    <value>Error</value>
+    <comment>Error message title</comment>
+  </data>
+  <data name="Common_Information" xml:space="preserve">
+    <value>Information</value>
+    <comment>Information message title</comment>
+  </data>
+  <data name="Common_Loading" xml:space="preserve">
+    <value>Loading...</value>
+    <comment>Loading status message</comment>
+  </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>No</value>
+    <comment>No button text</comment>
+  </data>
+  <data name="Common_OK" xml:space="preserve">
+    <value>OK</value>
+    <comment>OK button text</comment>
+  </data>
+  <data name="Common_PleaseWait" xml:space="preserve">
+    <value>Please wait...</value>
+    <comment>Please wait status message</comment>
+  </data>
+  <data name="Common_Remove" xml:space="preserve">
+    <value>Remove</value>
+    <comment>Remove button text</comment>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Save</value>
+    <comment>Save button text</comment>
+  </data>
+  <data name="Common_Warning" xml:space="preserve">
+    <value>Warning</value>
+    <comment>Warning message title</comment>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Yes</value>
+    <comment>Yes button text</comment>
+  </data>
+  <data name="DataGrid_Command_Delete" xml:space="preserve">
+    <value>Delete {0} row(s)</value>
+  </data>
+  <data name="DataGrid_Command_DeleteRows" xml:space="preserve">
+    <value>Delete {0} row(s)</value>
+  </data>
+  <data name="DataGrid_Command_PasteRows" xml:space="preserve">
+    <value>Paste {0} row(s)</value>
+  </data>
+  <data name="DataGrid_ConfirmDelete" xml:space="preserve">
+    <value>Confirm Delete</value>
+  </data>
+  <data name="DataGrid_ConfirmDeleteRows" xml:space="preserve">
+    <value>Are you sure you want to delete {0} selected row(s)?</value>
+  </data>
+  <data name="DataGrid_DataStructureError" xml:space="preserve">
+    <value>Cannot determine data structure from null first item.</value>
+  </data>
+  <data name="DataGrid_DeleteSuccesful" xml:space="preserve">
+    <value>Delete successful</value>
+  </data>
+  <data name="DataGrid_Delete_NoRowsSelected" xml:space="preserve">
+    <value>No rows selected for deletion.</value>
+  </data>
+  <data name="DataGrid_Delete_Success" xml:space="preserve">
+    <value>Deleted {0} row(s) successfully.</value>
+  </data>
+  <data name="DataGrid_ErrorCollectionAccess" xml:space="preserve">
+    <value>Error accessing collection: {0}</value>
+  </data>
+  <data name="DataGrid_ErrorPastingData" xml:space="preserve">
+    <value>Error pasting data: {0}</value>
+  </data>
+  <data name="DataGrid_NoBoundDataSource" xml:space="preserve">
+    <value>No data source is bound to this DataGrid.</value>
+  </data>
+  <data name="DataGrid_NotIList" xml:space="preserve">
+    <value>DataGrid ItemsSource must be an IList to support paste operations.</value>
+  </data>
+  <data name="DataGrid_PasteError" xml:space="preserve">
+    <value>Paste Error</value>
+  </data>
+  <data name="DataGrid_PasteError_EmptyDataGrid" xml:space="preserve">
+    <value>Cannot paste into empty DataGrid. Add at least one row to determine data structure.</value>
+  </data>
+  <data name="DataGrid_SelectAll" xml:space="preserve">
+    <value>Select All</value>
+  </data>
+  <data name="DataGrid_SelectedAllRows" xml:space="preserve">
+    <value>Selected all {0} rows.</value>
+  </data>
+  <data name="DatePicker_InvalidDate" xml:space="preserve">
+    <value>Invalid date format</value>
+  </data>
+  <data name="DatePicker_SelectDate" xml:space="preserve">
+    <value>Select date...</value>
+    <comment>Placeholder text for date picker</comment>
+  </data>
+  <data name="IconFontHelper_Exception" xml:space="preserve">
+    <value>No suitable icon font is installed on the system.</value>
+  </data>
+  <data name="Login_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Login_Connect" xml:space="preserve">
+    <value>Connect to</value>
+  </data>
+  <data name="Login_Domain" xml:space="preserve">
+    <value>Domain</value>
+  </data>
+  <data name="Login_Login" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="Login_Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Login_Username" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="NavigationPane_CollapseTooltip" xml:space="preserve">
+    <value>Tooltip for button to collapse navigation pane</value>
+  </data>
+  <data name="NavigationPane_ExpandTooltip" xml:space="preserve">
+    <value>Tooltip for button to expand navigation pane</value>
+  </data>
+  <data name="NavigationPane_ToggleTooltip" xml:space="preserve">
+    <value>Tooltip for navigation pane toggle button</value>
+  </data>
+  <data name="PasswordBox_ShowHideTooltip" xml:space="preserve">
+    <value>Show/Hide Password</value>
+  </data>
+  <data name="Plotcontrol_AutoScale" xml:space="preserve">
+    <value>AutoScale</value>
+  </data>
+  <data name="Plotcontrol_Baseline" xml:space="preserve">
+    <value>Baseline</value>
+  </data>
+  <data name="Plotcontrol_Chart" xml:space="preserve">
+    <value>Chart</value>
+  </data>
+  <data name="Plotcontrol_ClearBaseline" xml:space="preserve">
+    <value>Clear Baseline</value>
+  </data>
+  <data name="Plotcontrol_Coordinates" xml:space="preserve">
+    <value>Coordinates</value>
+  </data>
+  <data name="Plotcontrol_DefaultWindowTitle" xml:space="preserve">
+    <value>Chart</value>
+  </data>
+  <data name="Plotcontrol_DrawTrendLine" xml:space="preserve">
+    <value>Draw Trendline</value>
+  </data>
+  <data name="Plotcontrol_Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Plotcontrol_ErrorOpeningWindow" xml:space="preserve">
+    <value>Error opening chart in new window: {0}</value>
+  </data>
+  <data name="Plotcontrol_HideCursors" xml:space="preserve">
+    <value>Hide Cursors</value>
+  </data>
+  <data name="Plotcontrol_MarkPeaks" xml:space="preserve">
+    <value>Mark Peaks</value>
+  </data>
+  <data name="Plotcontrol_Messagebox_Error" xml:space="preserve">
+    <value>Error opening chart in new window: {0}</value>
+  </data>
+  <data name="Plotcontrol_OpenInNewWindow" xml:space="preserve">
+    <value>Open Chart in New Window</value>
+  </data>
+  <data name="Plotcontrol_RemoveAll" xml:space="preserve">
+    <value>Remove All</value>
+  </data>
+  <data name="Plotcontrol_RemovePeaks" xml:space="preserve">
+    <value>Remove Peaks</value>
+  </data>
+  <data name="Plotcontrol_RemoveTrendLine" xml:space="preserve">
+    <value>Remove Trendline</value>
+  </data>
+  <data name="Plotcontrol_ResetCursors" xml:space="preserve">
+    <value>Reset Cursors</value>
+  </data>
+  <data name="Plotcontrol_Series" xml:space="preserve">
+    <value>Series</value>
+  </data>
+  <data name="Plotcontrol_SetBaseline" xml:space="preserve">
+    <value>Set Baseline (Auto)</value>
+  </data>
+  <data name="Plotcontrol_ShowCursors" xml:space="preserve">
+    <value>Show Cursors</value>
+  </data>
+  <data name="Plotcontrol_ShowOriginalData" xml:space="preserve">
+    <value>Show Original Data</value>
+  </data>
+  <data name="Plotcontrol_SubtractBaseline" xml:space="preserve">
+    <value>Subtract Baseline</value>
+  </data>
+  <data name="Plotcontrol_Trendline" xml:space="preserve">
+    <value>Trendline</value>
+  </data>
+  <data name="Plotcontrol_TrendlineNumber" xml:space="preserve">
+    <value>Trendline {0}</value>
+  </data>
+  <data name="Status_NotSelected" xml:space="preserve">
+    <value>Not selected</value>
+    <comment>No selection status message</comment>
+  </data>
+  <data name="Status_Selected" xml:space="preserve">
+    <value>Selected</value>
+    <comment>Selection status message</comment>
+  </data>
+  <data name="TimePicker_Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="TimePicker_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="TimePicker_DefaultTime" xml:space="preserve">
+    <value>10:00 AM</value>
+  </data>
+  <data name="TimePicker_Hour" xml:space="preserve">
+    <value>Hour</value>
+    <comment>Hour label in time picker</comment>
+  </data>
+  <data name="TimePicker_InvalidTimeFormat" xml:space="preserve">
+    <value>Invalid time format</value>
+  </data>
+  <data name="TimePicker_Minute" xml:space="preserve">
+    <value>Min</value>
+    <comment>Minute label in time picker</comment>
+  </data>
+  <data name="TimePicker_SelectTime" xml:space="preserve">
+    <value>Select time...</value>
+    <comment>Placeholder text for time picker</comment>
+  </data>
+  <data name="Validation_InvalidDate" xml:space="preserve">
+    <value>Please enter a valid date</value>
+    <comment>Invalid date validation message</comment>
+  </data>
+  <data name="Validation_InvalidEmail" xml:space="preserve">
+    <value>Please enter a valid email address</value>
+    <comment>Invalid email validation message</comment>
+  </data>
+  <data name="Validation_InvalidFormat" xml:space="preserve">
+    <value>Invalid format</value>
+    <comment>Invalid format validation message</comment>
+  </data>
+  <data name="Validation_InvalidNumber" xml:space="preserve">
+    <value>Please enter a valid number</value>
+    <comment>Invalid number validation message</comment>
+  </data>
+  <data name="Validation_InvalidTime" xml:space="preserve">
+    <value>Please enter a valid time</value>
+    <comment>Invalid time validation message</comment>
+  </data>
+  <data name="Validation_MaxLength" xml:space="preserve">
+    <value>Maximum length is {0} characters</value>
+    <comment>Maximum length validation message</comment>
+  </data>
+  <data name="Validation_MaxValue" xml:space="preserve">
+    <value>Value must not exceed {0}</value>
+    <comment>Maximum value validation message</comment>
+  </data>
+  <data name="Validation_MinLength" xml:space="preserve">
+    <value>Minimum length is {0} characters</value>
+    <comment>Minimum length validation message</comment>
+  </data>
+  <data name="Validation_MinValue" xml:space="preserve">
+    <value>Value must be at least {0}</value>
+    <comment>Minimum value validation message</comment>
+  </data>
+  <data name="Validation_Password_Required" xml:space="preserve">
+    <value>Password is required</value>
+    <comment>Password field validation error message</comment>
+  </data>
+  <data name="Validation_PatternStrategy_Null_Empty" xml:space="preserve">
+    <value>Pattern cannot be null or empty</value>
+  </data>
+  <data name="Validation_PatternStrategy_Regex" xml:space="preserve">
+    <value>Invalid regex pattern: {0}</value>
+  </data>
+  <data name="Validation_Required" xml:space="preserve">
+    <value>This field is required</value>
+    <comment>Required field validation message</comment>
+  </data>
+  <data name="WorkflowNavigator_DefaultStepTitle" xml:space="preserve">
+    <value>Step</value>
+  </data>
+</root>

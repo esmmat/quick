@@ -1,0 +1,59 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.MergedDictionaries>
+        <!--  Theme resources  -->
+        <ResourceDictionary x:Uid="ResourceDictionary_ColorsAndBrushes"
+                            Source="/QzUI;component/Themes/QzUIColorsAndBrushes.xaml" />
+        <ResourceDictionary x:Uid="ResourceDictionary_Fonts"
+                            Source="/QzUI;component/Themes/QzUIFonts.xaml" />
+
+        <!--  Control templates  -->
+        <ResourceDictionary x:Uid="ResourceDictionary_Button"
+                            Source="/QzUI;component/Controls/Button/Button.xaml" />
+        <ResourceDictionary x:Uid="ResourceDictionary_CheckBox"
+                            Source="/QzUI;component/Controls/CheckBox/CheckBox.xaml" />
+        <ResourceDictionary x:Uid="ResourceDictionary_ComboBox"
+                            Source="/QzUI;component/Controls/ComboBox/ComboBox.xaml" />
+        <ResourceDictionary x:Uid="ResourceDictionary_RadioButton"
+                            Source="/QzUI;component/Controls/RadioButton/RadioButton.xaml" />
+        <ResourceDictionary x:Uid="ResourceDictionary_TextBox"
+                            Source="/QzUI;component/Controls/TextBox/TextBox.xaml" />
+        <ResourceDictionary x:Uid="ResourceDictionary_ToolTip"
+                            Source="/QzUI;component/Controls/ToolTip/ToolTip.xaml" />
+        <ResourceDictionary x:Uid="ResourceDictionary_NumericUpDown"
+                            Source="/QzUI;component/Controls/NumericUpDown/NumericUpDown.xaml" />
+        <ResourceDictionary x:Uid="ResourceDictionary_PasswordBox"
+                            Source="/QzUI;component/Controls/PasswordBox/PasswordBox.xaml" />
+        <ResourceDictionary x:Uid="ResourceDictionary_Expander"
+                            Source="/QzUI;component/Controls/Expander/Expander.xaml" />
+        <ResourceDictionary x:Uid="ResourceDictionary_GroupBox"
+                            Source="/QzUI;component/Controls/GroupBox/GroupBox.xaml" />
+        <ResourceDictionary x:Uid="ResourceDictionary_TabControl"
+                            Source="/QzUI;component/Controls/TabControl/TabControl.xaml" />
+        <ResourceDictionary x:Uid="ResourceDictionary_BusyIndicator"
+                            Source="/QzUI;component/Controls/BusyIndicator/BusyIndicator.xaml" />
+        <ResourceDictionary x:Uid="ResourceDictionary_DatePicker"
+                            Source="/QzUI;component/Controls/DatePicker/DatePicker.xaml" />
+        <ResourceDictionary x:Uid="ResourceDictionary_TimePicker"
+                            Source="/QzUI;component/Controls/TimePicker/TimePicker.xaml" />
+        <ResourceDictionary x:Uid="ResourceDictionary_MessageBox"
+                            Source="/QzUI;component/Controls/MessageBox/MessageBox.xaml" />
+        <ResourceDictionary x:Uid="ResourceDictionary_NavigationPane"
+                            Source="/QzUI;component/Controls/NavigationPane/NavigationPane.xaml" />
+        <ResourceDictionary x:Uid="ResourceDictionary_DataGrid"
+                            Source="/QzUI;component/Controls/DataGrid/DataGrid.xaml" />
+        <ResourceDictionary x:Uid="ResourceDictionary_WorkflowNavigator"
+                            Source="/QzUI;component/Controls/WorkflowNavigator/WorkflowNavigator.xaml" />
+        <ResourceDictionary x:Uid="ResourceDictionary_PlotControlNative"
+                            Source="/QzUI;component/Controls/PlotControl/PlotControlNative.xaml" />
+        <ResourceDictionary x:Uid="ResourceDictionary_NotificationButton"
+                            Source="/QzUI;component/Controls/Notification/NotificationButton.xaml" />
+        <ResourceDictionary x:Uid="ResourceDictionary_NotificationPanel"
+                            Source="/QzUI;component/Controls/Notification/NotificationPanel.xaml" />
+        <ResourceDictionary x:Uid="ResourceDictionary_NotificationWindow"
+                            Source="/QzUI;component/Controls/Notification/NotificationWindow.xaml" />
+        <ResourceDictionary x:Uid="ResourceDictionary_ColorPicker"
+                            Source="/QzUI;component/Controls/ColorPicker/ColorPicker.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

@@ -1,0 +1,245 @@
+<UserControl x:Class="QuickZeit.Admin.Views.ReportExportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:qz="clr-namespace:QzUI;assembly=QzUI"
+             xmlns:icons="clr-namespace:QzUI.Common;assembly=QzUI"
+             mc:Ignorable="d"
+             d:DesignHeight="700" d:DesignWidth="1050">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/QzUI;component/Controls/ComboBox/ComboBox.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Bereich für Filteroptionen -->
+        <Border Grid.Row="0" Background="White" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="8" Margin="0,0,0,20">
+            <Grid Margin="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <TextBlock Grid.Row="0" Text="Report/Export Einstellungen"
+                         FontSize="18" FontWeight="SemiBold"
+                         Margin="0,0,0,15"/>
+
+                <!-- Filter-Optionen -->
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Datumsbereich -->
+                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                        <TextBlock Text="Zeitraum" FontWeight="Medium" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="cmbDateRange"
+                                  Style="{StaticResource QzUI.ComboBoxStyle}"
+                                  ItemsSource="{Binding DateRanges}"
+                                  SelectedItem="{Binding SelectedDateRange}"
+                                  Height="40"
+                                  SelectedIndex="0"/>
+                    </StackPanel>
+
+                    <!-- Von-Bis Datum (für benutzerdefiniert) -->
+                    <StackPanel Grid.Column="1" Margin="10,0,10,0">
+                        <TextBlock Text="Von" FontWeight="Medium" Margin="0,0,0,5"/>
+                        <DatePicker x:Name="dpStartDate" SelectedDate="{Binding StartDate}" IsEnabled="{Binding IsCustomDateRange}" Height="40"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Margin="10,0,10,0">
+                        <TextBlock Text="Bis" FontWeight="Medium" Margin="0,0,0,5"/>
+                        <DatePicker x:Name="dpEndDate" SelectedDate="{Binding EndDate}" IsEnabled="{Binding IsCustomDateRange}" Height="40"/>
+                    </StackPanel>
+
+                    <!-- Mitarbeiter / Abteilung Filter -->
+                    <StackPanel Grid.Column="3" Margin="10,0,0,0">
+                        <TextBlock Text="Abteilung" FontWeight="Medium" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="cmbDepartment"
+                                  Style="{StaticResource QzUI.ComboBoxStyle}"
+                                  Height="40"
+                                  SelectedIndex="0">
+                            <ComboBoxItem Content="Alle Abteilungen"/>
+                            <ComboBoxItem Content="Entwicklung"/>
+                            <ComboBoxItem Content="Design"/>
+                            <ComboBoxItem Content="Marketing"/>
+                            <ComboBoxItem Content="Beratung"/>
+                            <ComboBoxItem Content="Management"/>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Weitere Filter und Export-Buttons -->
+                <Grid Grid.Row="2" Margin="0,15,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Projekt-Filter -->
+                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                        <TextBlock Text="Projekt" FontWeight="Medium" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="cmbProject"
+                                  Style="{StaticResource QzUI.ComboBoxStyle}"
+                                  ItemsSource="{Binding Projects}"
+                                  SelectedItem="{Binding SelectedProject}"
+                                  Height="40"
+                                  SelectedIndex="0">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Name}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <!-- Mitarbeiter-Filter -->
+                    <StackPanel Grid.Column="1" Margin="10,0,10,0">
+                        <TextBlock Text="Mitarbeiter" FontWeight="Medium" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="cmbEmployee"
+                                  Style="{StaticResource QzUI.ComboBoxStyle}"
+                                  ItemsSource="{Binding Employees}"
+                                  SelectedItem="{Binding SelectedEmployee}"
+                                  Height="40"
+                                  SelectedIndex="0">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Name}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <!-- Exportformat -->
+                    <StackPanel Grid.Column="2" Margin="10,0,10,0">
+                        <TextBlock Text="Exportformat" FontWeight="Medium" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="cmbExportFormat"
+                                  Style="{StaticResource QzUI.ComboBoxStyle}"
+                                  ItemsSource="{Binding ExportFormats}"
+                                  SelectedItem="{Binding SelectedExportFormat}"
+                                  Height="40"
+                                  SelectedIndex="0"/>
+                    </StackPanel>
+
+                    <!-- Export-Button -->
+                    <Button Grid.Column="3"
+                          Height="40"
+                          Width="150"
+                          Background="#1E2761"
+                          Foreground="White"
+                          Cursor="Hand"
+                          VerticalAlignment="Bottom"
+                          Margin="10,0,0,0"
+                          Command="{Binding ExportCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_Share}"
+                                              Width="16" Height="16"
+                                              Foreground="White"
+                                              VerticalAlignment="Center"
+                                              Margin="0,0,8,0"/>
+                            <TextBlock Text="Exportieren" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="6"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Report-Vorschau-Bereich -->
+        <Border Grid.Row="1" Background="White" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="8">
+            <Grid Margin="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0"
+                             Text="Report Vorschau"
+                             FontSize="18" FontWeight="SemiBold"
+                             Margin="0,0,0,15"/>
+
+                    <Button Grid.Column="1"
+                          Height="35"
+                          Width="120"
+                          Background="#F3F4F6"
+                          Foreground="#4B5563"
+                          Cursor="Hand"
+                          Command="{Binding RefreshCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_Refresh}"
+                                              Width="14" Height="14"
+                                              Foreground="#4B5563"
+                                              VerticalAlignment="Center"
+                                              Margin="0,0,6,0"/>
+                            <TextBlock Text="Aktualisieren" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="6"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </Grid>
+
+                <!-- Tabelle mit Daten -->
+                <DataGrid Grid.Row="1" x:Name="dgReportData"
+                        AutoGenerateColumns="False"
+                          ItemsSource="{Binding TimeEntries}"
+                        CanUserAddRows="False"
+                        HeadersVisibility="Column"
+                        GridLinesVisibility="Horizontal"
+                        BorderThickness="0"
+                        RowBackground="White"
+                        AlternatingRowBackground="#F9FAFB"
+                        VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Auto">
+
+                    <DataGrid.Resources>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="#F3F4F6"/>
+                            <Setter Property="Padding" Value="10,8"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                        </Style>
+                    </DataGrid.Resources>
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Datum" Width="120" Binding="{Binding Date, StringFormat=\{0:dd.MM.yyyy\}}"/>
+                        <DataGridTextColumn Header="Mitarbeiter" Width="180" Binding="{Binding User.Name}"/>
+                        <DataGridTextColumn Header="Abteilung" Width="120" Binding="{Binding User.Position}"/>
+                        <DataGridTextColumn Header="Projekt" Width="180" Binding="{Binding Project.Name}"/>
+                        <DataGridTextColumn Header="Zeit (h)" Width="80" Binding="{Binding WorkingHours}"/>
+                        <DataGridTextColumn Header="Beschreibung" Width="*" Binding="{Binding Comments}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

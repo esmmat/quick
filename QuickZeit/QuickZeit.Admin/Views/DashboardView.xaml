@@ -1,0 +1,183 @@
+<UserControl x:Class="QuickZeit.Admin.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:qz="clr-namespace:QzUI;assembly=QzUI"
+             xmlns:icons="clr-namespace:QzUI.Common;assembly=QzUI"
+             xmlns:converters="clr-namespace:QuickZeit.Core.Converters;assembly=QuickZeit.Core"
+             mc:Ignorable="d"
+             Background="White"
+             d:DesignHeight="700" d:DesignWidth="1050">
+
+    <UserControl.Resources>
+        <converters:InitialsConverter x:Key="InitialsConverter"/>
+        <converters:RelativeTimeConverter x:Key="RelativeTimeConverter"/>
+
+        <DataTemplate x:Key="ActivityRow">
+            <Grid Margin="0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Initials avatar -->
+                <Border Grid.Column="0" Width="36" Height="36" CornerRadius="18"
+                        Background="#F1F5F9">
+                    <TextBlock Text="{Binding User.Name, Converter={StaticResource InitialsConverter}}"
+                               FontSize="12" FontWeight="SemiBold" Foreground="#475569"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+
+                <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                    <TextBlock FontWeight="SemiBold" FontSize="13" Foreground="#0F172A">
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0} – {1}">
+                                <Binding Path="User.Name"/>
+                                <Binding Path="NotificationType"/>
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBlock Text="{Binding Message}" FontSize="12"
+                               Foreground="#64748B" Margin="0,3,0,0"/>
+                </StackPanel>
+
+                <TextBlock Grid.Column="2" VerticalAlignment="Center"
+                           Text="{Binding CreatedAt, Converter={StaticResource RelativeTimeConverter}}"
+                           FontSize="12" Foreground="#94A3B8"/>
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Background="White">
+        <StackPanel>
+
+            <!-- Date / time header -->
+            <Border Padding="28,16" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1">
+                <StackPanel Orientation="Horizontal">
+                    <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_Calendar}"
+                                      Width="16" Height="16" Foreground="#94A3B8"
+                                      VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <TextBlock Text="{Binding CurrentDate}" FontSize="13"
+                               Foreground="#0F172A" VerticalAlignment="Center"/>
+                    <TextBlock Text=" · " Foreground="#CBD5E1" FontSize="13" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding CurrentTime}" FontSize="13"
+                               Foreground="#94A3B8" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Stats strip — 4 columns, separated by vertical lines -->
+            <Border BorderBrush="#E2E8F0" BorderThickness="0,0,0,1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="1"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="1"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="1"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Fehlende Zeiteinträge -->
+                    <StackPanel Grid.Column="0" Margin="28,22">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_Warning}"
+                                              Width="14" Height="14" Foreground="#DC2626"
+                                              VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <TextBlock Text="Fehlende Einträge" FontSize="11"
+                                       Foreground="#64748B" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding MissingTimeEntries}"
+                                   FontSize="36" FontWeight="Bold" Foreground="#0F172A" LineHeight="36"/>
+                    </StackPanel>
+
+                    <Border Grid.Column="1" Background="#E2E8F0"/>
+
+                    <!-- Im Urlaub -->
+                    <StackPanel Grid.Column="2" Margin="28,22">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_Airplane}"
+                                              Width="14" Height="14" Foreground="#2563EB"
+                                              VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <TextBlock Text="Im Urlaub" FontSize="11"
+                                       Foreground="#64748B" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding OnVacation}"
+                                   FontSize="36" FontWeight="Bold" Foreground="#0F172A" LineHeight="36"/>
+                    </StackPanel>
+
+                    <Border Grid.Column="3" Background="#E2E8F0"/>
+
+                    <!-- Krankmeldungen -->
+                    <StackPanel Grid.Column="4" Margin="28,22">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_Health}"
+                                              Width="14" Height="14" Foreground="#EA580C"
+                                              VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <TextBlock Text="Krankmeldungen" FontSize="11"
+                                       Foreground="#64748B" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding SickLeaves}"
+                                   FontSize="36" FontWeight="Bold" Foreground="#0F172A" LineHeight="36"/>
+                    </StackPanel>
+
+                    <Border Grid.Column="5" Background="#E2E8F0"/>
+
+                    <!-- Aktive Mitarbeiter -->
+                    <StackPanel Grid.Column="6" Margin="28,22">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_People}"
+                                              Width="14" Height="14" Foreground="#16A34A"
+                                              VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <TextBlock Text="Aktive Mitarbeiter" FontSize="11"
+                                       Foreground="#64748B" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding ActiveEmployees}"
+                                   FontSize="36" FontWeight="Bold" Foreground="#0F172A" LineHeight="36"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Activity section -->
+            <StackPanel Margin="28,20,28,28">
+
+                <TextBlock Text="Letzte Aktivitäten" FontSize="13" FontWeight="SemiBold"
+                           Foreground="#0F172A" Margin="0,0,0,4"/>
+                <TextBlock Text="Aktuelle Benachrichtigungen und Ereignisse" FontSize="12"
+                           Foreground="#94A3B8" Margin="0,0,0,16"/>
+
+                <ItemsControl ItemsSource="{Binding Notifications}"
+                              ItemTemplate="{StaticResource ActivityRow}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+
+                <!-- Empty state -->
+                <StackPanel Margin="0,32,0,0">
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Notifications.Count}" Value="0">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_CheckboxFill}"
+                                      Width="28" Height="28" Foreground="#CBD5E1"
+                                      HorizontalAlignment="Center"/>
+                    <TextBlock Text="Keine neuen Aktivitäten" FontSize="13"
+                               Foreground="#94A3B8" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                </StackPanel>
+
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

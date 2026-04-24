@@ -1,0 +1,93 @@
+<Window x:Class="QuickZeit.User.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:qz="clr-namespace:QzUI;assembly=QzUI"
+        xmlns:icons="clr-namespace:QzUI.Common;assembly=QzUI"
+        Title="Login - QuickZeit" 
+        Height="650" 
+        Width="1000"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Background="White">
+    <Border  MouseLeftButtonDown="Border_MouseLeftButtonDown">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="1.5*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Side - Branded Background -->
+            <Grid>
+                <!-- Blue Background -->
+                <Rectangle Fill="#2E3192"/>
+
+                <!-- Time Management Illustration -->
+                <Image Source="/Resources/loginpic.png" Stretch="Uniform" Margin="20"/>
+
+                <!-- Logo and Company Text -->
+                <StackPanel VerticalAlignment="Top" Margin="0,40,0,0">
+                    <TextBlock Text="QuickZeit" 
+                             FontSize="32" 
+                             FontWeight="Bold"
+                             Foreground="White" 
+                             HorizontalAlignment="Center"
+                             Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Zeiterfassung leicht gemacht" 
+                             FontSize="20" 
+                             FontWeight="SemiBold"
+                             Foreground="White" 
+                             HorizontalAlignment="Center"
+                             TextAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Footer Text -->
+                <TextBlock Text="Professionelle Zeiterfassung für Ihr Unternehmen" 
+                         FontSize="14"
+                         Foreground="White" 
+                         HorizontalAlignment="Center"
+                         TextAlignment="Center"
+                         VerticalAlignment="Bottom"
+                         Margin="20,0,20,30"/>
+            </Grid>
+
+            <!-- Right Side - Login Form Container -->
+            <Border Grid.Column="1" Background="White">
+                <Grid Margin="30">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Window Control Buttons -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button BorderThickness="0"
+                                Background="Transparent" 
+                                Cursor="Hand"
+                                Margin="0,0,10,0"
+                                Click="MinimizeButton_Click">
+                            <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_ChromeMinimize}" Width="14" Height="14" Foreground="#555"/>
+                        </Button>
+                        <Button BorderThickness="0"
+                                Background="Transparent" 
+                                Cursor="Hand" 
+                                Click="CloseButton_Click">
+                            <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_ChromeClose}" Width="14" Height="14" Foreground="#555"/>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- Login Form Area -->
+                    <ContentControl x:Name="MainContent" Grid.Row="1" />
+
+                    <!-- Version -->
+                    <TextBlock Grid.Row="2" 
+                             Text="Version 1.0"
+                             HorizontalAlignment="Center" 
+                             Foreground="#B0B9C6"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

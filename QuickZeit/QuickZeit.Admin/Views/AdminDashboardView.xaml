@@ -1,0 +1,192 @@
+<Window x:Class="QuickZeit.Admin.Views.AdminDashboardView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:qz="clr-namespace:QzUI;assembly=QzUI"
+        xmlns:icons="clr-namespace:QzUI.Common;assembly=QzUI"
+        xmlns:vm="clr-namespace:QuickZeit.Admin.ViewModels"
+        xmlns:v="clr-namespace:QuickZeit.Admin.Views"
+        Title="QuickZeit – Administration"
+        Height="800" Width="1280"
+        MinHeight="600" MinWidth="960"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <v:DashboardView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:UserOverviewViewModel}">
+            <v:UserOverviewView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ReportExportViewModel}">
+            <v:ReportExportView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+            <v:SettingsView />
+        </DataTemplate>
+
+        <!-- Nav button: white sidebar style -->
+        <Style x:Key="NavBtn" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#475569"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Margin" Value="8,2"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bg" Background="{TemplateBinding Background}"
+                                CornerRadius="6" Padding="10,0">
+                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="#F1F5F9"/>
+                                <Setter Property="Foreground" Value="#1E3A8A"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Logout button -->
+        <Style x:Key="LogoutBtn" TargetType="Button" BasedOn="{StaticResource NavBtn}">
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bg" Background="{TemplateBinding Background}"
+                                CornerRadius="6" Padding="10,0">
+                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="#FEF2F2"/>
+                                <Setter Property="Foreground" Value="#DC2626"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Section label -->
+        <Style x:Key="SectionLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="18,12,0,4"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ── White sidebar ── -->
+        <Border Grid.Column="0" Background="White" BorderBrush="#E2E8F0" BorderThickness="0,0,1,0">
+            <DockPanel>
+
+                <!-- User card at top -->
+                <Border DockPanel.Dock="Top" Height="68" Padding="16,0"
+                        BorderBrush="#E2E8F0" BorderThickness="0,0,0,1">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Background="#EFF6FF" CornerRadius="20" Width="40" Height="40">
+                            <TextBlock Text="{Binding AdminInitials}" Foreground="#2563EB"
+                                       FontSize="14" FontWeight="SemiBold"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding AdminName}" FontSize="13"
+                                       FontWeight="SemiBold" Foreground="#0F172A"/>
+                            <TextBlock Text="{Binding AdminPosition}" FontSize="11" Foreground="#94A3B8"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Logout at bottom -->
+                <Border DockPanel.Dock="Bottom" Padding="8,8"
+                        BorderBrush="#F1F5F9" BorderThickness="0,1,0,0">
+                    <Button Style="{StaticResource LogoutBtn}" Command="{Binding LogoutCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_LeaveChat}"
+                                              Width="15" Height="15" Foreground="#94A3B8"
+                                              Margin="0,0,10,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Abmelden" FontSize="13" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </Border>
+
+                <!-- Navigation -->
+                <ScrollViewer DockPanel.Dock="Top" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,8,0,0">
+
+                        <TextBlock Style="{StaticResource SectionLabel}" Text="ÜBERSICHT"/>
+
+                        <Button Style="{StaticResource NavBtn}" Command="{Binding DashboardCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_Home}"
+                                                  Width="15" Height="15" Foreground="#2563EB"
+                                                  Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Dashboard" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource NavBtn}" Command="{Binding UserOverviewCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_People}"
+                                                  Width="15" Height="15" Foreground="#2563EB"
+                                                  Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Mitarbeiter" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <TextBlock Style="{StaticResource SectionLabel}" Text="TOOLS"/>
+
+                        <Button Style="{StaticResource NavBtn}" Command="{Binding ReportExportCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_ReportDocument}"
+                                                  Width="15" Height="15" Foreground="#2563EB"
+                                                  Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Export" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource NavBtn}" Command="{Binding SettingsCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_Settings}"
+                                                  Width="15" Height="15" Foreground="#2563EB"
+                                                  Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Einstellungen" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                    </StackPanel>
+                </ScrollViewer>
+
+            </DockPanel>
+        </Border>
+
+        <!-- ── Main content ── -->
+        <Grid Grid.Column="1" Background="White">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="68"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Top bar -->
+            <Border Grid.Row="0" Background="White" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1">
+                <TextBlock Text="{Binding PageTitle}" FontSize="15" FontWeight="SemiBold"
+                           Foreground="#0F172A" VerticalAlignment="Center" Margin="24,0"/>
+            </Border>
+
+            <!-- View content -->
+            <ContentControl Grid.Row="1" Content="{Binding CurrentView}"/>
+        </Grid>
+
+    </Grid>
+</Window>

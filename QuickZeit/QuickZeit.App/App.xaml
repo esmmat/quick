@@ -1,0 +1,19 @@
+<Application x:Class="QuickZeit.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:QuickZeit.User.ViewModels;assembly=QuickZeit.User"
+             xmlns:views="clr-namespace:QuickZeit.User.Views;assembly=QuickZeit.User">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/QzUI;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <DataTemplate DataType="{x:Type vm:TimeTrackingViewModel}">
+                <views:TimeTrackingView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:MonthlyOverviewViewModel}">
+                <views:MonthlyOverviewView/>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWpf>true</UseWpf>
+    <RootNamespace>QuickZeit.App</RootNamespace>
+    <AssemblyName>QuickZeit.App</AssemblyName>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\QuickZeit.Core\QuickZeit.Core.csproj" />
+    <ProjectReference Include="..\QuickZeit.User\QuickZeit.User.csproj" />
+    <ProjectReference Include="..\QuickZeit.Admin\QuickZeit.Admin.csproj" />
+    <ProjectReference Include="..\..\QzUI.Wpf\QzUI.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,242 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:QzUI="clr-namespace:QzUI"
+                    xmlns:QzUI_Properties="clr-namespace:QzUI.Properties">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/QzUI;component/Themes/QzUIColorsAndBrushes.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!--  Spinning Dots Animation  -->
+    <Storyboard x:Key="SpinningDotsAnimation"
+                RepeatBehavior="Forever">
+        <DoubleAnimation Storyboard.TargetName="SpinningDotsTransform"
+                         Storyboard.TargetProperty="Angle"
+                         From="0"
+                         To="360"
+                         Duration="0:0:1.7" />
+    </Storyboard>
+
+    <!--  *********************************  BusyIndicator Style  *********************************  -->
+    <Style x:Key="QzUI.BusyIndicatorStyle"
+           TargetType="{x:Type QzUI:BusyIndicator}">
+        <Setter Property="Background">
+            <Setter.Value>
+                <SolidColorBrush Opacity="0.5"
+                                 Color="Black" />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Foreground"
+                Value="White" />
+        <Setter Property="HorizontalAlignment"
+                Value="Stretch" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type QzUI:BusyIndicator}">
+                    <!--  overlay border  -->
+                    <Border HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Background="{TemplateBinding Background}">
+                        <!--  Main content grid  -->
+                        <Grid HorizontalAlignment="Center"
+                              VerticalAlignment="Center">
+
+                            <!--  Spinning Dots  -->
+                            <Canvas x:Name="SpinningDots"
+                                    Width="300"
+                                    Height="300"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    RenderTransformOrigin="0.5,0.5">
+                                <Canvas.RenderTransform>
+                                    <RotateTransform x:Name="SpinningDotsTransform" />
+                                </Canvas.RenderTransform>
+
+                                <!--  Dot 1 - 0 deg  -->
+                                <Ellipse Canvas.Left="235"
+                                         Canvas.Top="125"
+                                         Width="50"
+                                         Height="50"
+                                         Fill="{TemplateBinding Foreground}"
+                                         Opacity="0" />
+
+                                <!--  Dot 2 - 36 deg  -->
+                                <Ellipse Canvas.Left="214"
+                                         Canvas.Top="189"
+                                         Width="50"
+                                         Height="50"
+                                         Fill="{TemplateBinding Foreground}"
+                                         Opacity="0.1" />
+
+                                <!--  Dot 3 - 72 deg  -->
+                                <Ellipse Canvas.Left="159"
+                                         Canvas.Top="230"
+                                         Width="50"
+                                         Height="50"
+                                         Fill="{TemplateBinding Foreground}"
+                                         Opacity="0.2" />
+
+                                <!--  Dot 4 - 108 deg  -->
+                                <Ellipse Canvas.Left="91"
+                                         Canvas.Top="230"
+                                         Width="50"
+                                         Height="50"
+                                         Fill="{TemplateBinding Foreground}"
+                                         Opacity="0.3" />
+
+                                <!--  Dot 5 - 144 deg  -->
+                                <Ellipse Canvas.Left="36"
+                                         Canvas.Top="189"
+                                         Width="50"
+                                         Height="50"
+                                         Fill="{TemplateBinding Foreground}"
+                                         Opacity="0.4" />
+
+                                <!--  Dot 6 - 180 deg  -->
+                                <Ellipse Canvas.Left="15"
+                                         Canvas.Top="125"
+                                         Width="50"
+                                         Height="50"
+                                         Fill="{TemplateBinding Foreground}"
+                                         Opacity="0.5" />
+
+                                <!--  Dot 7 - 216 deg  -->
+                                <Ellipse Canvas.Left="36"
+                                         Canvas.Top="61"
+                                         Width="50"
+                                         Height="50"
+                                         Fill="{TemplateBinding Foreground}"
+                                         Opacity="0.6" />
+
+                                <!--  Dot 8 - 252 deg  -->
+                                <Ellipse Canvas.Left="91"
+                                         Canvas.Top="20"
+                                         Width="50"
+                                         Height="50"
+                                         Fill="{TemplateBinding Foreground}"
+                                         Opacity="0.7" />
+
+                                <!--  Dot 9 - 288 deg  -->
+                                <Ellipse Canvas.Left="159"
+                                         Canvas.Top="20"
+                                         Width="50"
+                                         Height="50"
+                                         Fill="{TemplateBinding Foreground}"
+                                         Opacity="0.8" />
+
+                                <!--  Dot 10 - 324 deg  -->
+                                <Ellipse Canvas.Left="214"
+                                         Canvas.Top="61"
+                                         Width="50"
+                                         Height="50"
+                                         Fill="{TemplateBinding Foreground}"
+                                         Opacity="0.9" />
+
+                            </Canvas>
+
+                            <!--  Message Text  -->
+                            <TextBlock x:Name="MessageText"
+                                       Margin="0,0,0,0"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       FontSize="20"
+                                       FontWeight="Normal"
+                                       Foreground="{TemplateBinding Foreground}"
+                                       Text="{TemplateBinding BusyMessage}"
+                                       TextAlignment="Center" />
+
+                            <!--  Cancel Button  -->
+                            <Button x:Name="CancelButton"
+                                    Width="250"
+                                    Height="55"
+                                    Margin="0,360,0,0"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Background="{StaticResource QzUI.SolidColorBrush.White}"
+                                    BorderBrush="{StaticResource QzUI.SolidColorBrush.Grey}"
+                                    BorderThickness="1"
+                                    Command="{TemplateBinding CancelCommand}"
+                                    Content="{x:Static QzUI_Properties:Resources.BusyIndicator_Cancel}"
+                                    FontSize="22"
+                                    Foreground="{StaticResource QzUI.SolidColorBrush.Grey}"
+                                    Visibility="Collapsed" />
+                        </Grid>
+
+                        <!--  Visual States  -->
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="BusyStates">
+                                <VisualState x:Name="BasicState">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="CancelButton"
+                                                                       Storyboard.TargetProperty="Visibility">
+                                            <DiscreteObjectKeyFrame KeyTime="0"
+                                                                    Value="{x:Static Visibility.Collapsed}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="CancelableState">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="CancelButton"
+                                                                       Storyboard.TargetProperty="Visibility">
+                                            <DiscreteObjectKeyFrame KeyTime="0"
+                                                                    Value="{x:Static Visibility.Visible}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="InterruptorState">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="CancelButton"
+                                                                       Storyboard.TargetProperty="Visibility">
+                                            <DiscreteObjectKeyFrame KeyTime="0"
+                                                                    Value="{x:Static Visibility.Collapsed}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="PercentageState">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="CancelButton"
+                                                                       Storyboard.TargetProperty="Visibility">
+                                            <DiscreteObjectKeyFrame KeyTime="0"
+                                                                    Value="{x:Static Visibility.Visible}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                    </Border>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Visibility"
+                                 Value="Visible">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard Name="SpinningAnimation"
+                                                 Storyboard="{StaticResource SpinningDotsAnimation}" />
+                            </Trigger.EnterActions>
+                        </Trigger>
+
+                        <!--  PAUSE animation when message contains "Interrupted"  -->
+                        <Trigger Property="BusyMessage"
+                                 Value="{x:Static QzUI_Properties:Resources.BusyIndicator_Interrupted}">
+                            <Trigger.EnterActions>
+                                <PauseStoryboard BeginStoryboardName="SpinningAnimation" />
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <ResumeStoryboard BeginStoryboardName="SpinningAnimation" />
+                            </Trigger.ExitActions>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="VerticalAlignment"
+                Value="Stretch" />
+    </Style>
+
+    <!--  Default Style Key for the control  -->
+    <Style BasedOn="{StaticResource QzUI.BusyIndicatorStyle}"
+           TargetType="{x:Type QzUI:BusyIndicator}" />
+
+</ResourceDictionary>

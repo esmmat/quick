@@ -1,0 +1,234 @@
+<UserControl x:Class="QuickZeit.Admin.Views.UserOverviewView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:qz="clr-namespace:QzUI;assembly=QzUI"
+             xmlns:icons="clr-namespace:QzUI.Common;assembly=QzUI"
+             xmlns:converters="clr-namespace:QuickZeit.Core.Converters;assembly=QuickZeit.Core"
+             mc:Ignorable="d"
+             d:DesignHeight="800" d:DesignWidth="1200">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/QzUI;component/Controls/ComboBox/ComboBox.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="ColumnHeaderStyle" TargetType="TextBlock">
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Foreground" Value="#4B5563"/>
+                <Setter Property="Padding" Value="15,14"/>
+                <Setter Property="FontSize" Value="15"/>
+            </Style>
+
+            <converters:InitialsConverter x:Key="InitialsConverter"/>
+            <converters:StatusToBackgroundConverter x:Key="StatusToBackgroundConverter"/>
+            <converters:StatusToForegroundConverter x:Key="StatusToForegroundConverter"/>
+            <converters:LockIconConverter x:Key="LockIconConverter"/>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Search and filter bar -->
+        <Grid Grid.Row="0" Margin="0,0,0,30">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Search field -->
+            <Border Grid.Column="0" Background="White" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="10" Height="52">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <qz:IconPresenter Grid.Column="0"
+                                      Glyph="{x:Static icons:FluentIcons.Glyph_Search}"
+                                      Width="22" Height="22"
+                                      VerticalAlignment="Center"
+                                      Margin="14,0,0,0"
+                                      Foreground="#6B7280"/>
+                    <qz:TextBox Grid.Column="1"
+                                BorderThickness="0"
+                                Background="Transparent"
+                                VerticalContentAlignment="Center"
+                                Margin="8,0,12,0"
+                                FontSize="15"
+                                Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                Watermark="Mitarbeiter suchen..."/>
+                </Grid>
+            </Border>
+
+            <!-- Status filter -->
+            <ComboBox Grid.Column="1"
+                      Margin="16,0"
+                      Height="52"
+                      FontSize="14"
+                      Style="{StaticResource QzUI.ComboBoxStyle}"
+                      ItemsSource="{Binding Statuses}"
+                      SelectedItem="{Binding SelectedStatus, Mode=TwoWay}"/>
+
+            <!-- Add employee button -->
+            <Button Grid.Column="2"
+                    Height="52"
+                    Background="#1E2761"
+                    Foreground="White"
+                    Cursor="Hand"
+                    Padding="18,0"
+                    Command="{Binding AddUserCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_AddFriend}"
+                                      Width="20" Height="20"
+                                      VerticalAlignment="Center"
+                                      Foreground="White"/>
+                    <TextBlock Text="Neuer Mitarbeiter" Margin="10,0,0,0" FontSize="14" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="10"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+        </Grid>
+
+        <!-- Header -->
+        <TextBlock Grid.Row="1" Text="Alle Mitarbeiter"
+                   FontSize="22" FontWeight="Bold" Foreground="#1E2761"
+                   Margin="0,0,0,15"/>
+
+        <!-- User list -->
+        <Border Grid.Row="2" Background="White" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="12">
+            <Border.Effect>
+                <DropShadowEffect ShadowDepth="2" Direction="270" Opacity="0.1" BlurRadius="8"/>
+            </Border.Effect>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Column headers -->
+                <Grid Grid.Row="0" Background="#F9FAFB">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="1" Text="Name" Style="{StaticResource ColumnHeaderStyle}"/>
+                    <TextBlock Grid.Column="2" Text="Position" Style="{StaticResource ColumnHeaderStyle}"/>
+                    <TextBlock Grid.Column="3" Text="Abteilung" Style="{StaticResource ColumnHeaderStyle}"/>
+                    <TextBlock Grid.Column="4" Text="Status" Style="{StaticResource ColumnHeaderStyle}"/>
+                    <TextBlock Grid.Column="5" Text="Aktionen" Style="{StaticResource ColumnHeaderStyle}" Margin="0,0,15,0"/>
+                </Grid>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <ListView ItemsSource="{Binding Users}" BorderThickness="0" Background="Transparent">
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="Height" Value="80"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListViewItem">
+                                            <Border x:Name="ItemBorder"
+                                                    Background="{TemplateBinding Background}"
+                                                    BorderBrush="#E5E7EB"
+                                                    BorderThickness="0,0,0,1"
+                                                    Padding="0,4">
+                                                <ContentPresenter/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="ItemBorder" Property="Background" Value="#F9FAFB"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListView.ItemContainerStyle>
+
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="60"/>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0" Width="42" Height="42" Background="#EFF6FF" CornerRadius="21" Margin="8,0,0,0">
+                                        <TextBlock Text="{Binding Name, Converter={StaticResource InitialsConverter}}"
+                                                   FontSize="14" FontWeight="Medium" Foreground="#2563EB"
+                                                   VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1" Margin="15,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Name}" FontWeight="Medium" FontSize="15"/>
+                                        <TextBlock Text="{Binding Email}" Foreground="#6B7280" FontSize="13" Margin="0,4,0,0"/>
+                                    </StackPanel>
+
+                                    <TextBlock Grid.Column="2" Text="{Binding Position}" VerticalAlignment="Center" FontSize="14"/>
+                                    <TextBlock Grid.Column="3" Text="{Binding Role}" VerticalAlignment="Center" FontSize="14"/>
+
+                                    <Border Grid.Column="4"
+                                            Background="{Binding Status, Converter={StaticResource StatusToBackgroundConverter}}"
+                                            Width="90" Height="30" CornerRadius="15"
+                                            HorizontalAlignment="Left" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Status}"
+                                                   Foreground="{Binding Status, Converter={StaticResource StatusToForegroundConverter}}"
+                                                   FontWeight="Medium" FontSize="13"
+                                                   VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                    </Border>
+
+                                    <StackPanel Grid.Column="5" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0">
+                                        <Button Margin="4,0" Background="Transparent" BorderThickness="0" Cursor="Hand"
+                                                Command="{Binding DataContext.EditUserCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}" ToolTip="Bearbeiten">
+                                            <Border Background="#F3F4F6" Width="34" Height="34" CornerRadius="8">
+                                                <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_Edit}"
+                                                                  Width="16" Height="16" Foreground="#6B7280"/>
+                                            </Border>
+                                        </Button>
+                                        <Button Margin="4,0" Background="Transparent" BorderThickness="0" Cursor="Hand"
+                                                Command="{Binding DataContext.LockUserCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}" ToolTip="Sperren / Entsperren">
+                                            <Border Background="#F3F4F6" Width="34" Height="34" CornerRadius="8">
+                                                <qz:IconPresenter Glyph="{Binding Status, Converter={StaticResource LockIconConverter}}"
+                                                                  Width="16" Height="16" Foreground="#6B7280"/>
+                                            </Border>
+                                        </Button>
+                                        <Button Margin="4,0" Background="Transparent" BorderThickness="0" Cursor="Hand"
+                                                Command="{Binding DataContext.DeleteUserCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}" ToolTip="Löschen">
+                                            <Border Background="#FEE2E2" Width="34" Height="34" CornerRadius="8">
+                                                <qz:IconPresenter Glyph="{x:Static icons:FluentIcons.Glyph_Delete}"
+                                                                  Width="16" Height="16" Foreground="#B91C1C"/>
+                                            </Border>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,110 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    xmlns:QzUI_RadioButton="clr-namespace:QzUI.RadioButton">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/QzUI;component/Themes/QzUIFonts.xaml" />
+        <ResourceDictionary Source="/QzUI;component/Themes/QzUIColorsAndBrushes.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!--  Style for RadioButton  -->
+    <Style TargetType="{x:Type QzUI_RadioButton:RadioButton}">
+        <Setter Property="Background"
+                Value="{StaticResource QzUI.RadioButton.BackgroundBrush}" />
+        <Setter Property="BorderBrush"
+                Value="{StaticResource QzUI.RadioButton.BorderBrush}" />
+        <Setter Property="BorderThickness"
+                Value="1" />
+        <Setter Property="FontFamily"
+                Value="Calibri" />
+        <Setter Property="FontSize"
+                Value="14" />
+        <Setter Property="Foreground"
+                Value="{StaticResource QzUI.RadioButton.ForegroundBrush}" />
+        <Setter Property="HorizontalContentAlignment"
+                Value="Left" />
+        <Setter Property="Padding"
+                Value="6,0,0,0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border x:Name="backgroundEllipse"
+                                Grid.Column="0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="100">
+                            <Ellipse x:Name="outerEllipse"
+                                     Width="10"
+                                     Height="10"
+                                     Fill="{TemplateBinding Background}"
+                                     StrokeThickness="0" />
+                        </Border>
+
+                        <Ellipse x:Name="indicatorEllipse"
+                                 Grid.Column="0"
+                                 Width="6"
+                                 Height="6"
+                                 HorizontalAlignment="Center"
+                                 VerticalAlignment="Center"
+                                 Fill="{StaticResource QzUI.RadioButton.CheckedFillBrush}"
+                                 StrokeThickness="0"
+                                 Visibility="Collapsed" />
+
+                        <ContentPresenter x:Name="contentPresenter"
+                                          Grid.Column="1"
+                                          Margin="{TemplateBinding Padding}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    </Grid>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked"
+                                 Value="True">
+                            <Setter TargetName="indicatorEllipse"
+                                    Property="Visibility"
+                                    Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled"
+                                 Value="False">
+                            <Setter TargetName="indicatorEllipse"
+                                    Property="Fill"
+                                    Value="{StaticResource QzUI.RadioButton.DisabledCheckedFillBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="VerticalContentAlignment"
+                Value="Center" />
+
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver"
+                     Value="True">
+                <Setter Property="Background"
+                        Value="{StaticResource QzUI.RadioButton.HoverBackgroundBrush}" />
+            </Trigger>
+            <Trigger Property="IsEnabled"
+                     Value="False">
+                <Setter Property="Background"
+                        Value="{StaticResource QzUI.RadioButton.DisabledBackgroundBrush}" />
+                <Setter Property="BorderBrush"
+                        Value="{StaticResource QzUI.RadioButton.DisabledBorderBrush}" />
+                <Setter Property="Foreground"
+                        Value="{StaticResource QzUI.RadioButton.DisabledForegroundBrush}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+</ResourceDictionary>
